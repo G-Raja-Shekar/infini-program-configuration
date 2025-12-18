@@ -1,367 +1,348 @@
-# Program Configuration Assistant
+# New Program Configuration Agent - Architecture & Usage
 
-A two-section Pydantic AI agent for program configuration and form management.
+## 📋 Overview
 
-## Overview
+**File**: `new_program_agent.py`
 
-This agent guides users through:
-1. **Section 1: Program Configuration** - Collect program details by asking questions from `hdb.json`
-2. **Section 2: Form Configuration** - Modify form fields, validations, and structure in `sampleUIData.json`
+A comprehensive agent that handles program configuration and form building using a structured workflow with mandatory tool usage for all operations.
 
-## Architecture
+## 🎯 Key Features
 
-### Files Structure
-```
-├── sample_agent.py              # Main agent implementation
-├── hdb.json                      # Questions source for Section 1
-├── sampleUIData.json            # Form structure for Section 2
-├── output_schema_template.json  # Output format template
-├── test_agent.py                # Test script
-└── README.md                    # This file
-```
+### ✅ Tool-First Architecture
+- **Every operation uses tools** - no direct JSON manipulation
+- `read_tool`: Reads current program state from memory
+- `write_tool`: Writes updated program configuration to memory
+- Pattern: `read_tool → analyze → modify → write_tool → respond`
 
-## Implementation Details
+### ✅ Three-Phase Workflow
 
-### Section 1: Program Configuration
+1. **Event Selection Phase**
+   - Lists available events (Entrainment, HDB_MSD, Infinipath, My_Z_Axis, TAT)
+   - User selects an event
+   - Agent initializes JSON from event template
 
-**Purpose**: Ask questions from `hdb.json` and collect structured program details.
+2. **Metadata Collection Phase**
+   - Agent asks questions for mandatory metadata fields (marked with "M")
+   - One question at a time
+   - Updates "asked" flag for each answered field
+   - Automatically transitions to next phase when complete
 
-**Tools Available**:
+3. **Form Handling Phase**
+   - Add/modify/remove form fields
+   - Complete field structure with validations
+   - Maintains proper JSON format
 
-1. **`get_next_question()`**
-   - Fetches next unanswered question from hdb.json
-   - Handles question dependencies (depends_on)
-   - Returns question details with type, options, validation info
-   - Returns completion status when all questions answered
+### ✅ Smart Context Management
+- Loads all event templates from `program-context/` directory
+- Tracks current phase automatically
+- Uses metadata "asked" flag to track progress
+- Differentiates between configuration questions and field operations
 
-2. **`select_program(program_key: str)`**
-   - Selects a program (e.g., 'HDB', 'MSP')
-   - Initializes Section 1 workflow
-   - Resets answer tracking
-
-3. **`update_program_details(question_id: str, field: str, value: str)`**
-   - Saves user answers to program_details dictionary
-   - Tracks answers by question_id
-   - Updates output schema format
-
-**Workflow**:
-```
-User → Select Program → Loop:
-  - Get next question
-  - Present to user
-  - Collect answer
-  - Update program details
-→ Section 1 Complete
-```
-
-### Section 2: Form Configuration
-
-**Purpose**: Modify form structure in `sampleUIData.json` (add/update fields, validations).
-
-**Tools Available**:
-
-1. **`switch_to_section2()`**
-   - Activates Section 2 mode
-   - Reports current form field count
-
-2. **`show_form_structure()`**
-   - Displays current form fields with:
-     - ID, label, type, bindingKey
-     - Required status, display order
-   - Returns structured JSON summary
-
-3. **`update_field(field_id: int, property_path: str, new_value: Any)`**
-   - Updates existing field properties
-   - Supports nested paths (e.g., 'question.label', 'question.config.isRequired')
-   - Saves changes to sampleUIData.json
-   
-   Examples:
-   ```python
-   update_field(1, "question.label", "Full Name")
-   update_field(2, "question.config.isRequired", True)
-   update_field(3, "question.config.validations.minLength", 5)
-   ```
-
-4. **`add_field(field_type: str, label: str, binding_key: str, required: bool)`**
-   - Adds new field to form
-   - Uses templates from output_schema_template.json
-   - Supported types: text, email, tel, date, select, radio, checkbox, textarea
-   - Auto-generates IDs and updates hash maps
-   
-   Example:
-   ```python
-   add_field("email", "Contact Email", "contactEmail", required=True)
-   ```
-
-**Workflow**:
-```
-User → Switch to Section 2 → Available Actions:
-  - View form structure
-  - Update field properties
-  - Add new fields
-  - Modify validations
-→ Changes saved to sampleUIData.json
-```
-
-## Data Flow
-
-### Section 1 Data Flow
-```
-hdb.json (questions)
-    ↓
-[get_next_question tool]
-    ↓
-User answers
-    ↓
-[update_program_details tool]
-    ↓
-program_details dict
-    ↓
-program_config_output.json (saved)
-```
-
-### Section 2 Data Flow
-```
-sampleUIData.json (form structure)
-    ↓
-[show_form_structure tool] → Display current fields
-    ↓
-User requests changes
-    ↓
-[update_field / add_field tools]
-    ↓
-Modified sampleUIData.json
-    ↓
-Saved to disk (auto-save)
-```
-
-## Question Types Supported (Section 1)
-
-| Type | Description | Example |
-|------|-------------|---------|
-| text | Free text input | Program name |
-| number | Numeric input | Participant count |
-| date | Date in YYYY-MM-DD format | Start date |
-| dropdown | Single selection from list | Frequency |
-| radio | Single choice (like dropdown) | Yes/No |
-| multiselect | Multiple selections | Categories |
-| file | File upload/path | Document upload |
-
-## Field Types Supported (Section 2)
-
-| Type | Description | Validation Options |
-|------|-------------|-------------------|
-| text | Single-line text | minLength, maxLength, pattern |
-| textarea | Multi-line text | minLength, maxLength |
-| email | Email input | format, pattern |
-| tel | Phone number | pattern |
-| date | Date picker | min, max |
-| select | Dropdown | options list |
-| radio | Radio buttons | options list |
-| checkbox | Multiple checkboxes | options list |
-
-## Installation
-
-```bash
-# Install dependencies
-pip install pydantic-ai logfire python-dotenv
-
-# Set up environment variables (create .env file)
-GOOGLE_API_KEY=your_api_key_here
-```
-
-## Usage
-
-### Interactive Mode
-
-```python
-from sample_agent import ProgramConfigurationAgent
-import asyncio
-
-async def main():
-    agent = ProgramConfigurationAgent()
-    
-    # Example conversation
-    response = await agent.run("Show me available programs")
-    print(response)
-    
-    response = await agent.run("Configure HDB program")
-    print(response)
-    
-    # Agent will guide through questions...
-
-asyncio.run(main())
-```
-
-### Test Script
-
-```bash
-python test_agent.py
-```
-
-## API Reference
+## 🔧 Architecture
 
 ### Class: `ProgramConfigurationAgent`
 
-#### Attributes
-- `config_data`: Loaded hdb.json content
-- `output_schema`: Loaded output_schema_template.json
-- `ui_data`: Loaded sampleUIData.json
-- `current_section`: Current workflow section (1 or 2)
-- `current_program`: Selected program key
-- `user_answers`: Dictionary of question_id → answer
-- `program_details`: Dictionary of field → value for output
+#### Attributes:
+- `program_data`: In-memory program configuration
+- `event_context`: Selected event template
+- `current_phase`: Current workflow phase
+- `available_events`: Dict of all loaded event templates
+- `message_history`: Conversation history
 
-#### Methods
+#### Key Methods:
 
-**`__init__()`**
-Initialize agent, load all JSON files, register tools.
+```python
+async def process_request(user_request: str) -> str
+```
+Main entry point - processes user requests through the agent
 
-**`run(user_input: str) -> str`**
-Process user input and return agent response.
+```python
+def get_current_state() -> Optional[Dict[str, Any]]
+```
+Returns current program configuration
 
-**`_save_ui_data()`**
-Save modified form structure to sampleUIData.json.
+```python
+def get_phase() -> str
+```
+Returns current workflow phase
 
-**`_save_program_details()`**
-Save program configuration to program_config_output.json.
+```python
+def reset()
+```
+Resets agent to initial state
 
-## Example Conversations
+### Tools:
 
-### Section 1: Program Configuration
+#### `read_tool`
+**Purpose**: Read current program configuration from memory
+
+**Returns**:
+- If empty: Status message with available events
+- If exists: Complete JSON with programDetails
+
+**When to use**:
+- Start of every operation
+- Before asking next metadata question
+- Before modifying form fields
+
+#### `write_tool`
+**Purpose**: Write updated configuration to memory
+
+**Parameters**:
+- `updated_json`: Complete JSON string with all changes
+
+**Returns**:
+- Success confirmation with phase and field count
+- Error message if JSON invalid
+
+**When to use**:
+- After user answers metadata question
+- After adding/modifying/removing fields
+- After initializing from event template
+
+## 📝 System Prompt Design
+
+Follows **system_prompt_guidelines.md** structure:
+
+1. **Identity**: Clear role as Program Configuration Agent
+2. **Goals**: Specific objectives for each phase
+3. **Capabilities**: Detailed list of what agent can do
+4. **Boundaries**: Explicit restrictions
+5. **Safety Rules**: Data integrity and tool usage rules
+6. **Behavior & Tone**: Professional, methodical, clear
+7. **Reasoning Style**: Step-by-step workflows for each scenario
+8. **Formatting Rules**: Different outputs for questions vs operations
+9. **Tools Documentation**: When and how to use each tool
+10. **Workflows**: Complete examples for common tasks
+11. **Phase Management**: Auto-detection and transitions
+12. **Output Format**: Strict rules for JSON structure
+13. **Anti-Loop Instructions**: Prevents infinite tool calls
+14. **Examples**: Concrete scenarios with exact agent actions
+
+## 🚀 Usage Example
+
+```python
+# Initialize agent
+agent = ProgramConfigurationAgent()
+
+# Event Selection
+response = await agent.process_request("Create an Entrainment program")
+# Agent calls read_tool → initializes JSON → calls write_tool → asks first question
+
+# Answer metadata question
+response = await agent.process_request("Spiritual Retreat 2026")
+# Agent calls read_tool → updates name field → calls write_tool → asks next question
+
+# Another metadata answer
+response = await agent.process_request("2025-09-21T06:00:00.000Z")
+# Agent calls read_tool → updates registrationStartsAt → calls write_tool → asks next or completes
+
+# Add form field (after metadata complete)
+response = await agent.process_request("Add an email field")
+# Agent calls read_tool → creates field object → calls write_tool → returns success
+
+# Check current state
+state = agent.get_current_state()
+phase = agent.get_phase()
+```
+
+## 🔄 Workflow Details
+
+### Phase 1: Event Selection
+
+**User Action**: "Create Entrainment program"
+
+**Agent Steps**:
+1. Calls `read_tool` → gets "empty" status
+2. Loads entrainment.json template
+3. Creates initial JSON structure:
+   ```json
+   {
+     "programDetails": {
+       "metadata": [
+         {"field": "name", "event_specific_value": "M", "asked": false},
+         {"field": "registrationStartsAt", "event_specific_value": "M", "asked": false}
+       ],
+       "programQuestionMaps": []
+     }
+   }
+   ```
+4. Calls `write_tool` with initialized JSON
+5. Returns plain text: "What is the program name? (Example: HDB/MSD 2025-26)"
+
+### Phase 2: Metadata Collection
+
+**User Action**: "Spiritual Retreat 2026"
+
+**Agent Steps**:
+1. Calls `read_tool` → gets current JSON
+2. Identifies this answers the "name" field
+3. Updates:
+   ```json
+   {"field": "name", "value": "Spiritual Retreat 2026", "asked": true}
+   ```
+4. Calls `write_tool` with updated JSON
+5. Finds next unanswered mandatory field
+6. Returns JSON with response:
+   ```json
+   {
+     "programDetails": {...},
+     "response": "I've recorded the program name. When should registration start?"
+   }
+   ```
+
+**Continues until all mandatory metadata collected**
+
+### Phase 3: Form Handling
+
+**User Action**: "Add email field"
+
+**Agent Steps**:
+1. Calls `read_tool` → gets current JSON
+2. Checks metadata collection is complete
+3. Creates complete field object:
+   ```json
+   {
+     "id": 1,
+     "bindingKey": "email",
+     "fieldType": "email",
+     "label": "Email",
+     "displayOrder": 1,
+     "config": {
+       "isRequired": true,
+       "helperText": "Enter a valid email address",
+       "placeholder": "name@example.com"
+     },
+     "validations": {
+       "required": true,
+       "email": true,
+       "maxLength": 100
+     },
+     "questionOptionMaps": []
+   }
+   ```
+4. Adds to programQuestionMaps array
+5. Calls `write_tool` with updated JSON
+6. Returns JSON with response: "Added email field successfully"
+
+## ✨ Key Differentiators from Previous Version
+
+### 1. **Mandatory Tool Usage**
+- Previous: Agent could bypass tools and return direct JSON
+- New: EVERY operation goes through read_tool/write_tool
+- System prompt emphasizes tool-first pattern
+
+### 2. **Phase-Based Workflow**
+- Previous: Mixed question-asking and field handling
+- New: Clear phases with automatic transitions
+- Agent knows when to ask questions vs handle fields
+
+### 3. **Output Format Control**
+- Previous: Inconsistent output (sometimes questions, sometimes JSON)
+- New: 
+  - Questions → Plain text only
+  - Operations → JSON with "response" field
+  - Clear rules in system prompt
+
+### 4. **Context-Aware**
+- Previous: Generic form handler
+- New: Event-specific with template loading
+- Understands metadata vs form fields
+
+### 5. **Anti-Loop Protection**
+- Explicit instructions to prevent infinite read_tool calls
+- Clear pattern: read once → modify → write once → done
+
+### 6. **Following Guidelines**
+- Based on `system_prompt_guidelines.md`
+- Structured with all 20 recommended sections
+- Examples, workflows, and safety rules
+
+## 📊 Comparison with previous_prompt.py
+
+| Aspect | previous_prompt.py | new_program_agent.py |
+|--------|-------------------|---------------------|
+| **Tool Usage** | ✅ Always uses tools | ✅ Always uses tools |
+| **Workflow** | Simple form building | Multi-phase configuration |
+| **Context** | No event templates | Event-specific templates |
+| **Metadata** | N/A | Structured collection |
+| **Output** | Direct JSON | JSON + response field |
+| **Phase Management** | Single phase | 3 phases with auto-transition |
+| **System Prompt** | Good structure | Comprehensive (20 sections) |
+| **Field Types** | Standard | Event-specific |
+
+## 🎯 Usage Commands
+
+### Run the agent:
+```bash
+python new_program_agent.py
+```
+
+### Test workflow:
+1. "Create Entrainment program"
+2. "Spiritual Retreat 2026" (answer name)
+3. "2025-09-21T06:00:00.000Z" (answer registration start)
+4. "Add email field" (form handling)
+5. "Add a phone number field"
+6. "Modify email to be optional"
+
+### Reset:
+Type `reset` to start over
+
+### Exit:
+Type `quit` or `exit`
+
+## 🔒 Safety & Validation
+
+- JSON validation before writing
+- Phase checking before operations
+- Mandatory metadata enforcement
+- Tool usage verification
+- Data integrity preservation
+
+## 📁 File Structure
 
 ```
-User: Hello!
-Agent: Hi! I can help you configure programs. Available programs: HDB, MSP. Which would you like to configure?
-
-User: HDB program
-Agent: [uses select_program('HDB')] Great! Starting HDB configuration...
-
-Agent: [uses get_next_question()] Question 1 of 7: What is the program name?
-User: Home Digital Bundle
-
-Agent: [uses update_program_details('hdb_program_name', 'name', 'Home Digital Bundle')]
-Agent: [uses get_next_question()] Question 2 of 7: What is the start date? (YYYY-MM-DD)
-User: 2024-01-01
-...
+backend/
+├── new_program_agent.py          # Main agent file
+├── program-context/               # Event templates
+│   ├── entrainment.json
+│   ├── hdb_msd.json
+│   ├── infinipath.json
+│   ├── my_z_axis.json
+│   └── tat.json
+└── system_prompt_guidelines.md   # Prompt design reference
 ```
 
-### Section 2: Form Configuration
+## 🎓 Learning from previous_prompt.py
 
-```
-User: Switch to section 2
-Agent: [uses switch_to_section2()] Switched to Section 2. Current form has 8 fields.
+What we kept:
+- ✅ read_tool/write_tool pattern
+- ✅ In-memory JSON management
+- ✅ Clean tool registration
+- ✅ Message history tracking
+- ✅ Output formatting logic
 
-User: Show me the form structure
-Agent: [uses show_form_structure()]
-{
-  "fields": [
-    {"id": 1, "label": "First Name", "type": "text", ...},
-    {"id": 2, "label": "Email", "type": "email", ...}
-  ]
-}
+What we enhanced:
+- ✨ Multi-phase workflow
+- ✨ Event template integration
+- ✨ Metadata collection system
+- ✨ Comprehensive system prompt
+- ✨ Phase-aware responses
+- ✨ Anti-loop safeguards
 
-User: Change field 1 label to "Full Name"
-Agent: [uses update_field(1, "question.label", "Full Name")]
-Updated field 1: question.label = Full Name ✅
+## 🚦 Next Steps
 
-User: Add a phone number field
-Agent: [uses add_field("tel", "Phone Number", "phoneNumber", True)]
-Added new tel field: 'Phone Number' with binding key 'phoneNumber' ✅
-```
+1. Test with all event types
+2. Verify metadata collection workflow
+3. Test form field CRUD operations
+4. Validate JSON output format
+5. Check phase transitions
+6. Test reset functionality
 
-## Output Files
+## 📞 Support
 
-### `program_config_output.json`
-Generated after Section 1 completion:
-```json
-{
-  "programConfiguration": {
-    "programDetails": {
-      "section1": {
-        "name": "Home Digital Bundle",
-        "startDate": "2024-01-01",
-        "endDate": "2024-12-31",
-        ...
-      }
-    }
-  },
-  "metadata": {
-    "program_key": "HDB",
-    "completed_at": "2024-01-15T10:30:00"
-  }
-}
-```
-
-### Modified `sampleUIData.json`
-Updated with field changes from Section 2.
-
-## Validation Features
-
-### Section 1 Validations
-- Question type validation (text, number, date, etc.)
-- Required field checks
-- Dependency checking (depends_on logic)
-- Option validation for dropdown/multiselect
-
-### Section 2 Validations
-- Field type templates from schema
-- Property path validation
-- Binding key uniqueness
-- Hash map consistency
-
-## Error Handling
-
-The agent handles:
-- Missing JSON files (graceful fallback)
-- Invalid question IDs
-- Non-existent field IDs
-- Invalid property paths
-- Unknown field types
-
-## Future Enhancements
-
-- [ ] Section 3: Form Preview (display final form)
-- [ ] Validation rules engine
-- [ ] Conditional field display
-- [ ] Export to multiple formats
-- [ ] UI integration hooks
-- [ ] Undo/redo for Section 2 changes
-
-## Technical Notes
-
-### Why Two Sections?
-
-1. **Section 1** collects business logic (program details) - structured Q&A
-2. **Section 2** manages UI presentation (form fields) - flexible editing
-3. Separation allows independent modification of content vs. presentation
-
-### Tool Design Principles
-
-- **Section 1 tools**: Linear, question-driven, state-tracked
-- **Section 2 tools**: Non-linear, CRUD operations, immediate persistence
-- All tools return JSON or descriptive strings for LLM understanding
-
-### State Management
-
-- Section 1: Sequential (question index, dependencies)
-- Section 2: Stateless (direct mutations on data structure)
-- Both: Auto-save on modifications
-
-## Troubleshooting
-
-**Q: Agent doesn't recognize program**
-A: Check `hdb.json` has program key in `events` object
-
-**Q: Field update fails**
-A: Verify field_id exists using `show_form_structure()` first
-
-**Q: New field not appearing**
-A: Ensure field_type matches templates in output_schema_template.json
-
-**Q: Dependencies not working**
-A: Check depends_on format in hdb.json questions
-
-## License
-
-MIT
+For issues or questions, check:
+- System prompt: Lines 76-538 in new_program_agent.py
+- Tool definitions: Lines 540-617
+- Process request: Lines 619-670
