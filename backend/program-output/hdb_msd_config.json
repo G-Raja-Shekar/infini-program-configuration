@@ -1,0 +1,39 @@
+{
+  "programDetails": {
+    "programQuestionMaps": [],
+    "metadata": [
+      {
+        "field": "name",
+        "event_specific_value": "M",
+        "displayOrder": 1,
+        "asked": false,
+        "type": "string",
+        "value": null
+      },
+      {
+        "field": "description",
+        "event_specific_value": "Default",
+        "value": "A residential spiritual retreat with Mahatria",
+        "type": "string",
+        "asked": false,
+        "displayOrder": 2
+      },
+      {
+        "event_specific_value": "M",
+        "displayOrder": 3,
+        "value": null,
+        "asked": false,
+        "field": "registrationStartsAt",
+        "type": "ISO datetime"
+      },
+      {
+        "displayOrder": 4,
+        "value": null,
+        "asked": false,
+        "field": "registrationEndsAt",
+        "type": "datetime",
+        "event_specific_value": "Optional"
+      }
+    ]
+  }
+}

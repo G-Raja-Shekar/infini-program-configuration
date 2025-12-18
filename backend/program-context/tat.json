@@ -1,0 +1,390 @@
+{
+  "event": "TAT",
+  "metadata": [
+    {
+      "field": "name",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "description",
+      "type": "string",
+      "example_value": "A residential spiritual retreat with Mahatria",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "registrationStartsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-09-21T06:00:00.000Z",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "registrationEndsAt",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "Optional"
+    },
+    {
+      "field": "startsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-11-17T03:30:00.000Z",
+      "description": "Program start date",
+      "event_specific_value": "M"
+    },
+    {
+      "field": "endsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2026-02-06T11:30:00.000Z",
+      "description": "program end date",
+      "event_specific_value": "startsAt + 12 Weeks"
+    },
+    {
+      "field": "modeOfOperation",
+      "type": "string",
+      "example_value": "offline",
+      "description": "is the program offline or online",
+      "event_specific_value": "Online"
+    },
+    {
+      "field": "onlineType",
+      "type": "string",
+      "example_value": null,
+      "description": "if online , weather its a webniar or meet",
+      "event_specific_value": "Meet"
+    },
+    {
+      "field": "maxSessionDurationDays",
+      "type": "number",
+      "example_value": 8,
+      "description": "Each program how many days it could go ",
+      "event_specific_value": 84
+    },
+    {
+      "field": "hasMultipleSessions",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "frequency",
+      "type": "string",
+      "example_value": "yearly",
+      "description": null,
+      "event_specific_value": "Yearly"
+    },
+    {
+      "field": "duration",
+      "type": null,
+      "example_value": null,
+      "description": "How long the program runs (this could be applicable if its online)",
+      "event_specific_value": "1 Hour"
+    },
+    {
+      "field": "requiresResidence",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "involvesTravel",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "hasCheckinCheckout",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "requiresPayment",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "requiresAttendanceAllSessions",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "allowsMinors",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "allowsProxyRegistration",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "requiresApproval",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "waitlistApplicable",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "limitedSeats",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "isGroupedProgram",
+      "type": "boolean",
+      "example_value": false,
+      "description": "if it has sub programs like hdb/msd",
+      "event_specific_value": false
+    },
+    {
+      "field": "totalSeats",
+      "type": "number",
+      "example_value": 1000,
+      "description": null,
+      "event_specific_value": 250
+    },
+    {
+      "field": "availableSeats",
+      "type": "number",
+      "example_value": 1000,
+      "description": null,
+      "event_specific_value": 200
+    },
+    {
+      "field": "reservedSeats",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": 50
+    },
+    {
+      "field": "filledSeats",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "sessionFee",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "basePrice",
+      "type": "string",
+      "example_value": 235000,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "gstPercentage",
+      "type": "string",
+      "example_value": 18,
+      "description": null,
+      "event_specific_value": 18
+    },
+    {
+      "field": "cgst",
+      "type": "string",
+      "example_value": 9,
+      "description": null,
+      "event_specific_value": 9
+    },
+    {
+      "field": "sgst",
+      "type": "string",
+      "example_value": 9,
+      "description": null,
+      "event_specific_value": 9
+    },
+    {
+      "field": "igst",
+      "type": "string",
+      "example_value": 18,
+      "description": null,
+      "event_specific_value": 18
+    },
+    {
+      "field": "tdsPercent",
+      "type": "string",
+      "example_value": 10,
+      "description": null,
+      "event_specific_value": 10
+    },
+    {
+      "field": "tdsApplicability",
+      "type": "string",
+      "example_value": "base_only",
+      "description": null,
+      "event_specific_value": "base_only"
+    },
+    {
+      "field": "invoiceSenderName",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "Name"
+    },
+    {
+      "field": "invoiceSenderPan",
+      "type": "string",
+      "example_value": "AACCI7694H",
+      "description": null,
+      "event_specific_value": "AACCI7694H"
+    },
+    {
+      "field": "invoiceSenderCin",
+      "type": "string",
+      "example_value": "U74900TN2011PTC083263",
+      "description": null,
+      "event_specific_value": "U74900TN2011PTC083263"
+    },
+    {
+      "field": "invoiceSenderAddress",
+      "type": "string",
+      "example_value": "No.8-5-248/1, Syndicate Bank Colony, Old Bowenpally, Secunderabad - 500011, Telangana, India.",
+      "description": null,
+      "event_specific_value": "No.8-5-248/1, Syndicate Bank Colony, Old Bowenpally, Secunderabad - 500011, Telangana, India."
+    },
+    {
+      "field": "gstNumber",
+      "type": "string",
+      "example_value": "36AACCI7694H1Z5",
+      "description": null,
+      "event_specific_value": "36AACCI7694H1Z5"
+    },
+    {
+      "field": "currency",
+      "type": "string",
+      "example_value": "INR",
+      "description": null,
+      "event_specific_value": "INR"
+    },
+    {
+      "field": "venue",
+      "type": "string",
+      "example_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078.",
+      "description": null,
+      "event_specific_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078."
+    },
+    {
+      "field": "helplineNumber",
+      "type": "string",
+      "example_value": "#ERROR!",
+      "description": null,
+      "event_specific_value": "91-98416 60000"
+    },
+    {
+      "field": "emailSenderName",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "Name"
+    },
+    {
+      "field": "venueNameInEmails",
+      "type": "string",
+      "example_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078.",
+      "description": null,
+      "event_specific_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078."
+    },
+    {
+      "field": "launchDate",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-09-21T06:00:00.000Z",
+      "description": "When should the program card to be shown in the portal ",
+      "event_specific_value": "M"
+    },
+    {
+      "field": "status",
+      "type": "string",
+      "example_value": "active",
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "isActive",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "code",
+      "type": "string",
+      "example_value": "HDB",
+      "description": null,
+      "event_specific_value": "TAT"
+    },
+    {
+      "field": "displayOrder",
+      "type": "number",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "bannerImageUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/MSD.png",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "bannerAnimationUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/hdb-banner-animation.mp4",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "meta",
+      "type": "object",
+      "example_value": "{\"price\":[{\"HDB\":235000},{\"MSD\":151000}]}",
+      "description": "main price",
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "meta.price",
+      "type": "array of objects",
+      "example_value": "[ {\"HDB\": 235000}, {\"MSD\": 151000} ]",
+      "description": "sub price if the admin wants to update for each sub program",
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "isTravelRequired",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    }
+  ]
+}

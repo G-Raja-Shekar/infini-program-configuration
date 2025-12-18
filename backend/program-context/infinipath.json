@@ -1,0 +1,279 @@
+{
+  "event": "infinipath",
+  "metadata": [
+    {
+      "field": "name",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "description",
+      "type": "string",
+      "example_value": "A residential spiritual retreat with Mahatria",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "registrationStartsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-09-21T06:00:00.000Z",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "registrationEndsAt",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "startsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-11-17T03:30:00.000Z",
+      "description": "Program start date",
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "endsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2026-02-06T11:30:00.000Z",
+      "description": "program end date",
+      "event_specific_value": "startsAt + 1.5 Hour"
+    },
+    {
+      "field": "modeOfOperation",
+      "type": "string",
+      "example_value": "offline",
+      "description": "is the program offline or online",
+      "event_specific_value": "Online"
+    },
+    {
+      "field": "onlineType",
+      "type": "string",
+      "example_value": null,
+      "description": "if online , weather its a webniar or meet",
+      "event_specific_value": "Webinar"
+    },
+    {
+      "field": "hasMultipleSessions",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "frequency",
+      "type": "string",
+      "example_value": "yearly",
+      "description": null,
+      "event_specific_value": "Weekly"
+    },
+    {
+      "field": "duration",
+      "type": null,
+      "example_value": null,
+      "description": "How long the program runs (this could be applicable if its online)",
+      "event_specific_value": "1 Hour"
+    },
+    {
+      "field": "requiresResidence",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "involvesTravel",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "hasCheckinCheckout",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "requiresPayment",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "requiresAttendanceAllSessions",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "allowsMinors",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "allowsProxyRegistration",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "requiresApproval",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "waitlistApplicable",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "limitedSeats",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "isGroupedProgram",
+      "type": "boolean",
+      "example_value": false,
+      "description": "if it has sub programs like hdb/msd",
+      "event_specific_value": false
+    },
+    {
+      "field": "totalSeats",
+      "type": "number",
+      "example_value": 1000,
+      "description": null,
+      "event_specific_value": 5000
+    },
+    {
+      "field": "availableSeats",
+      "type": "number",
+      "example_value": 1000,
+      "description": null,
+      "event_specific_value": 5000
+    },
+    {
+      "field": "reservedSeats",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "filledSeats",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "sessionFee",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "basePrice",
+      "type": "string",
+      "example_value": 235000,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "helplineNumber",
+      "type": "string",
+      "example_value": "#ERROR!",
+      "description": null,
+      "event_specific_value": "91-98416 60000"
+    },
+    {
+      "field": "launchDate",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-09-21T06:00:00.000Z",
+      "description": "When should the program card to be shown in the portal ",
+      "event_specific_value": "M"
+    },
+    {
+      "field": "status",
+      "type": "string",
+      "example_value": "active",
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "isActive",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "code",
+      "type": "string",
+      "example_value": "HDB",
+      "description": null,
+      "event_specific_value": "INF"
+    },
+    {
+      "field": "displayOrder",
+      "type": "number",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": 2
+    },
+    {
+      "field": "bannerImageUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/MSD.png",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "bannerAnimationUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/hdb-banner-animation.mp4",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "meetingLink",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "meetingId",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "meetingPassword",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "Auto"
+    }
+  ]
+  
+}

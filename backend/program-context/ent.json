@@ -1,0 +1,1585 @@
+{
+  "event": "Entrainment",
+  "metadata": [
+    {
+      "field": "name",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "description",
+      "type": "string",
+      "example_value": "A residential spiritual retreat with Mahatria",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "registrationStartsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-09-21T06:00:00.000Z",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "registrationEndsAt",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "Optional"
+    },
+    {
+      "field": "checkinAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-11-17T09:30:00.000Z",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "checkoutAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2026-02-06T22:30:00.000Z",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "startsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-11-17T03:30:00.000Z",
+      "description": "Program start date",
+      "event_specific_value": "M"
+    },
+    {
+      "field": "endsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2026-02-06T11:30:00.000Z",
+      "description": "program end date",
+      "event_specific_value": "startsAt + 3 DAYS"
+    },
+    {
+      "field": "modeOfOperation",
+      "type": "string",
+      "example_value": "offline",
+      "description": "is the program offline or online",
+      "event_specific_value": "Offline"
+    },
+    {
+      "field": "maxSessionDurationDays",
+      "type": "number",
+      "example_value": 8,
+      "description": "Each program how many days it could go ",
+      "event_specific_value": 3
+    },
+    {
+      "field": "hasMultipleSessions",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "frequency",
+      "type": "string",
+      "example_value": "yearly",
+      "description": null,
+      "event_specific_value": "Yearly"
+    },
+    {
+      "field": "requiresResidence",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "involvesTravel",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "hasCheckinCheckout",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "requiresPayment",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "requiresAttendanceAllSessions",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "allowsMinors",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "allowsProxyRegistration",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "requiresApproval",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": false
+    },
+    {
+      "field": "waitlistApplicable",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "limitedSeats",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "isGroupedProgram",
+      "type": "boolean",
+      "example_value": false,
+      "description": "if it has sub programs like hdb/msd",
+      "event_specific_value": false
+    },
+    {
+      "field": "totalSeats",
+      "type": "number",
+      "example_value": 1000,
+      "description": null,
+      "event_specific_value": 1300
+    },
+    {
+      "field": "waitlistTriggerCount",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": 1111
+    },
+    {
+      "field": "availableSeats",
+      "type": "number",
+      "example_value": 1000,
+      "description": null,
+      "event_specific_value": 1200
+    },
+    {
+      "field": "reservedSeats",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": 100
+    },
+    {
+      "field": "filledSeats",
+      "type": "number",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "sessionFee",
+      "type": null,
+      "example_value": null,
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "basePrice",
+      "type": "string",
+      "example_value": 235000,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "gstPercentage",
+      "type": "string",
+      "example_value": 18,
+      "description": null,
+      "event_specific_value": 18
+    },
+    {
+      "field": "cgst",
+      "type": "string",
+      "example_value": 9,
+      "description": null,
+      "event_specific_value": 9
+    },
+    {
+      "field": "sgst",
+      "type": "string",
+      "example_value": 9,
+      "description": null,
+      "event_specific_value": 9
+    },
+    {
+      "field": "igst",
+      "type": "string",
+      "example_value": 18,
+      "description": null,
+      "event_specific_value": 18
+    },
+    {
+      "field": "tdsPercent",
+      "type": "string",
+      "example_value": 10,
+      "description": null,
+      "event_specific_value": 10
+    },
+    {
+      "field": "tdsApplicability",
+      "type": "string",
+      "example_value": "base_only",
+      "description": null,
+      "event_specific_value": "base_only"
+    },
+    {
+      "field": "invoiceSenderName",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "Name"
+    },
+    {
+      "field": "invoiceSenderPan",
+      "type": "string",
+      "example_value": "AACCI7694H",
+      "description": null,
+      "event_specific_value": "AACCI7694H"
+    },
+    {
+      "field": "invoiceSenderCin",
+      "type": "string",
+      "example_value": "U74900TN2011PTC083263",
+      "description": null,
+      "event_specific_value": "U74900TN2011PTC083263"
+    },
+    {
+      "field": "invoiceSenderAddress",
+      "type": "string",
+      "example_value": "No.8-5-248/1, Syndicate Bank Colony, Old Bowenpally, Secunderabad - 500011, Telangana, India.",
+      "description": null,
+      "event_specific_value": "No.8-5-248/1, Syndicate Bank Colony, Old Bowenpally, Secunderabad - 500011, Telangana, India."
+    },
+    {
+      "field": "gstNumber",
+      "type": "string",
+      "example_value": "36AACCI7694H1Z5",
+      "description": null,
+      "event_specific_value": "36AACCI7694H1Z5"
+    },
+    {
+      "field": "currency",
+      "type": "string",
+      "example_value": "INR",
+      "description": null,
+      "event_specific_value": "INR"
+    },
+    {
+      "field": "venue",
+      "type": "string",
+      "example_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078.",
+      "description": null,
+      "event_specific_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078."
+    },
+    {
+      "field": "helplineNumber",
+      "type": "string",
+      "example_value": "#ERROR!",
+      "description": null,
+      "event_specific_value": "91-98416 60000"
+    },
+    {
+      "field": "emailSenderName",
+      "type": "string",
+      "example_value": "HDB/MSD 2025-26",
+      "description": null,
+      "event_specific_value": "Name"
+    },
+    {
+      "field": "venueNameInEmails",
+      "type": "string",
+      "example_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078.",
+      "description": null,
+      "event_specific_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078."
+    },
+    {
+      "field": "launchDate",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-09-21T06:00:00.000Z",
+      "description": "When should the program card to be shown in the portal ",
+      "event_specific_value": "M"
+    },
+    {
+      "field": "status",
+      "type": "string",
+      "example_value": "active",
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "isActive",
+      "type": "boolean",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "code",
+      "type": "string",
+      "example_value": "HDB",
+      "description": null,
+      "event_specific_value": "ENT"
+    },
+    {
+      "field": "displayOrder",
+      "type": "number",
+      "example_value": true,
+      "description": null,
+      "event_specific_value": true
+    },
+    {
+      "field": "bannerImageUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/MSD.png",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "bannerAnimationUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/hdb-banner-animation.mp4",
+      "description": null,
+      "event_specific_value": "M"
+    },
+    {
+      "field": "meta",
+      "type": "object",
+      "example_value": "{\"price\":[{\"HDB\":235000},{\"MSD\":151000}]}",
+      "description": "main price",
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "meta.price",
+      "type": "array of objects",
+      "example_value": "[ {\"HDB\": 235000}, {\"MSD\": 151000} ]",
+      "description": "sub price if the admin wants to update for each sub program",
+      "event_specific_value": "Auto"
+    },
+    {
+      "field": "isTravelRequired",
+      "type": "boolean",
+      "example_value": false,
+      "description": null,
+      "event_specific_value": true
+    }
+  ],
+   "sections": [
+    {
+      "sectionName": "Basic Details",
+      "questions": [
+        {
+          "label": "Full name",
+          "type": "text",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 2, \"maxCharacters\": 30, \"conditionalFields\": [], \"validationPattern\": \"^[a-zA-Z\\\\s\\\\.]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Gender",
+          "type": "radio",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": null, \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 27,
+              "label": "Female"
+            },
+            {
+              "id": 26,
+              "label": "Male"
+            }
+          ]
+        },
+        {
+          "label": "Mobile number",
+          "type": "tel",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"type\": \"disable\", \"value\": \"Family member's number\", \"questionId\": 94, \"questionBindingKey\": \"phoneNumberType\"}], \"isRequired\": true, \"minCharacter\": 10, \"maxCharacters\": 15, \"conditionalFields\": [], \"validationPattern\": \"^[0-9+\\\\-\\\\s\\\\(\\\\)]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Email address",
+          "type": "email",
+          "config": " ",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Date of birth",
+          "type": "date",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"pastValidation\": {\"unit\": \"year\", \"enabled\": true, \"maxValue\": 150, \"minValue\": 0}, \"futureValidation\": {\"unit\": \"days\", \"enabled\": false, \"maxValue\": null, \"minValue\": null}, \"conditionalFields\": [], \"validationPattern\": null, \"dateTypeValidation\": \"dynamic\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "City",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"prefill\": {\"prefillIf\": [{\"value\": \"INDIA\", \"operator\": \"not_equals\", \"questionId\": 90, \"questionBindingKey\": \"countryName\"}], \"prefillType\": \"static\", \"prefillValue\": \"Other\"}, \"category\": \"CITY_NAME\", \"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 2, \"maxCharacters\": 50, \"conditionalFields\": [], \"validationPattern\": \"^[a-zA-Z\\\\s&.'-]+$\"}",
+          "questionOptionMaps": [
+            {
+              "id": 64,
+              "label": "Indore"
+            },
+            {
+              "id": 67,
+              "label": "Ludhiana"
+            },
+            {
+              "id": 66,
+              "label": "Vadodara"
+            },
+            {
+              "id": 52,
+              "label": "Mumbai"
+            },
+            {
+              "id": 53,
+              "label": "Delhi"
+            },
+            {
+              "id": 54,
+              "label": "Bangalore"
+            },
+            {
+              "id": 55,
+              "label": "Kolkata"
+            },
+            {
+              "id": 56,
+              "label": "Pune"
+            },
+            {
+              "id": 57,
+              "label": "Ahmedabad"
+            },
+            {
+              "id": 58,
+              "label": "Jaipur"
+            },
+            {
+              "id": 59,
+              "label": "Surat"
+            },
+            {
+              "id": 60,
+              "label": "Lucknow"
+            },
+            {
+              "id": 61,
+              "label": "Kanpur"
+            },
+            {
+              "id": 62,
+              "label": "Nagpur"
+            },
+            {
+              "id": 63,
+              "label": "Patna"
+            },
+            {
+              "id": 65,
+              "label": "Bhopal"
+            },
+            {
+              "id": 51,
+              "label": "Hyderabad"
+            },
+            {
+              "id": 75,
+              "label": "Other"
+            },
+            {
+              "id": 74,
+              "label": "Ranchi"
+            },
+            {
+              "id": 73,
+              "label": "Guwahati"
+            },
+            {
+              "id": 72,
+              "label": "Thiruvananthapuram"
+            },
+            {
+              "id": 71,
+              "label": "Coimbatore"
+            },
+            {
+              "id": 70,
+              "label": "Amritsar"
+            },
+            {
+              "id": 69,
+              "label": "Varanasi"
+            },
+            {
+              "id": 68,
+              "label": "Agra"
+            }
+          ]
+        },
+        {
+          "label": "Other city",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Other\", \"questionId\": 6, \"questionBindingKey\": \"city\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Upload profile picture",
+          "type": "file",
+          "config": "{\"filetype\": \"profile\", \"fileConfig\": {\"type\": \"profile\", \"accepts\": [\"image/jpeg\", \"image/jpg\", \"image/png\", \"image/webp\"]}, \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Contact person",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"RM\", \"endPoint\": \"user?filters=%7B%22role%22%3A%20%226%22%7D&limit=1000\", \"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": null}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other contact person",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": 11027, \"questionId\": 9, \"questionBindingKey\": \"rmContact\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Since when have you been associated with infinitheism?",
+          "type": "year",
+          "config": "{\"maxYear\": \"current\", \"isRequired\": true, \"yearOffset\": 1995, \"maxYearOffset\": 0}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "How many HDB/MSD have you done?",
+          "type": "number",
+          "config": "{\"maxValue\": 35, \"minValue\": 0, \"isRequired\": true, \"validationPattern\": \"^[0-9]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "When was your last HDB/MSD?",
+          "type": "yearRange",
+          "config": "{\"maxYear\": \"current\", \"dependsOn\": [{\"value\": 0, \"operator\": \"greaterThan\", \"questionId\": 12, \"questionBindingKey\": \"no_of_hdbs\"}], \"isRequired\": false, \"yearOffset\": 1995, \"maxYearOffset\": -1}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Preferred roommate's name",
+          "type": "text",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"helperText\": \"(roommate preference not guaranteed)\", \"isRequired\": false, \"minCharacter\": 2, \"maxCharacters\": 30, \"conditionalFields\": [], \"validationPattern\": \"^[a-zA-Z\\\\s]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Billing name (pro-forma)",
+          "type": "text",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 3, \"maxCharacters\": 99, \"conditionalFields\": []}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Billing address (pro-forma)",
+          "type": "Address",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 10, \"maxCharacters\": 99, \"patternErrorMsg\": \"Please use only letters, numbers, commas (,), hyphens (-), forward slashes (/), and spaces in the address field\", \"conditionalFields\": [], \"validationPattern\": \"^(?:[A-Za-z0-9 .,-/()#]+(?:\\\\r?\\\\n|$))+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "HDB/MSD Preference",
+          "type": "draganddrop",
+          "config": "{\"isRequired\": true, \"mahatriaChoiceConfig\": {\"allowMahatriaChoice\": true, \"mahatriaChoicetText\": \"Any HDB/MSD\"}}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Country",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"COUNTRY\", \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Registered under Indian GST (pro-forma)",
+          "type": "radio",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"showDialog\": {\"type\": \"popup\", \"isShow\": \"no\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"If you do not provide your GSTIN, this transaction will be filed under \\\"unregistered\\\" category in our GST return.\"}, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "GST No. (pro-forma)",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"yes\", \"questionId\": 91, \"questionBindingKey\": \"proFormaIsGstRegistered\"}], \"isRequired\": true, \"validationPattern\": \"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "PIN code (pro-forma)",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"yes\", \"questionId\": 91, \"questionBindingKey\": \"proFormaIsGstRegistered\"}], \"isRequired\": true, \"minCharacter\": 6, \"maxCharacters\": 6}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Do you want to give your phone number or a family member's number?",
+          "type": "radio",
+          "config": "{\"dependsOn\": [{\"questionId\": 5, \"questionBindingKey\": \"dob\", \"transformedMaxValue\": \"elderMinAge\", \"transformedMinValue\": \"childMaxAge\"}], \"isRequired\": true, \"conditionalFields\": []}",
+          "questionOptionMaps": [
+            {
+              "id": 127,
+              "label": "Family member's number"
+            },
+            {
+              "id": 126,
+              "label": "My phone number"
+            }
+          ]
+        },
+        {
+          "label": "What is the relationship with the person associated with the entered phone number?",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"RELATION\", \"dependsOn\": [{\"value\": \"Family member's number\", \"questionId\": 94, \"questionBindingKey\": \"phoneNumberType\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other relation",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"OTHER\", \"questionId\": 95, \"questionBindingKey\": \"phoneNumberRelation\"}], \"isRequired\": true, \"minCharacter\": 2, \"maxCharacters\": 50, \"validationPattern\": \"^[a-zA-Z\\\\\\\\s\\\\\\\\.]+$\"}",
+          "questionOptionMaps": []
+        }
+      ]
+    },
+    {
+      "sectionName": "Questions and Answers",
+      "questions": [
+        {
+          "label": "First timers : Share a video to Mahatria - introduce yourself, your infinitheism journey, and why do you want to be in HDB/MSD.",
+          "type": "file",
+          "config": "{\"filetype\": \"video\", \"dependsOn\": [{\"value\": 0, \"operator\": \"equals\", \"questionId\": 12, \"questionBindingKey\": \"no_of_hdbs\"}], \"fileConfig\": {\"type\": \"video\", \"accepts\": [\"video/mp4\", \"video/webm\"], \"sizeLimit\": {\"unit\": \"mb\", \"maxValue\": 50, \"minValue\": 0}, \"timeLimit\": {\"unit\": \"sec\", \"maxValue\": 111, \"minValue\": 1}}, \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "I agree to receive information from infinitheism via SMS, WhatsApp, phone calls, and email.",
+          "type": "checkbox",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            }
+          ]
+        },
+        {
+          "label": "What about life (personally yours or life as a whole) do you admire, wonder, in awe with\u2026",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "If one wish of yours can be granted, what would you wish for the world?",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Which is/are your most dominant deep positive emotion/s?",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Which is/are your most dominant deep negative emotion/s?",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Describe one 'Golden Moment' from your last 365 days.",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Which 3 aspects will be your primary focus in the next 365 days?",
+          "type": "multiQuestion",
+          "config": "{\"questions\": [{\"key\": \"aspect_1\", \"label\": \"Aspect 1\", \"displayOrder\": 1, \"minCharacter\": 1, \"maxCharacters\": 111, \"displayLabelType\": \"textarea\"}, {\"key\": \"aspect_2\", \"label\": \"Aspect 2\", \"displayOrder\": 2, \"minCharacter\": 1, \"maxCharacters\": 111, \"displayLabelType\": \"textarea\"}, {\"key\": \"aspect_3\", \"label\": \"Aspect 3\", \"displayOrder\": 3, \"minCharacter\": 1, \"maxCharacters\": 111, \"displayLabelType\": \"textarea\"}], \"isRequired\": true, \"displayLabelType\": \"textarea\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "What is the first thought or first feeling that comes to you, when you think of Mahatria?",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Of all the multidimensional experiences, which aspect of HDB/MSD do you most look forward to?",
+          "type": "textarea",
+          "config": "{\"dependsOn\": [{\"value\": 0, \"operator\": \"greaterThan\", \"questionId\": 12, \"questionBindingKey\": \"no_of_hdbs\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "If Mahatria can customise one session in HDB/MSD for you, what would your request be?",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Please provide your song preferences for HDB/MSD (furnish album/language details and spell them right):",
+          "type": "multiQuestion",
+          "config": "{\"questions\": [{\"key\": \"song_1\", \"label\": \"Song 1\", \"displayOrder\": 1, \"minCharacter\": 1, \"maxCharacters\": 111, \"displayLabelType\": \"textarea\"}, {\"key\": \"song_2\", \"label\": \"Song 2\", \"displayOrder\": 2, \"minCharacter\": 1, \"maxCharacters\": 111, \"displayLabelType\": \"textarea\"}, {\"key\": \"song_3\", \"label\": \"Song 3\", \"displayOrder\": 3, \"minCharacter\": 1, \"maxCharacters\": 111, \"displayLabelType\": \"textarea\"}], \"isRequired\": false, \"displayLabelType\": \"textarea\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Your personal expression to your 'My Mahatria':",
+          "type": "textarea",
+          "config": "{\"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "What do you want from HDB/MSD?",
+          "type": "textarea",
+          "config": "{\"dependsOn\": [{\"value\": 0, \"operator\": \"equals\", \"questionId\": 12, \"questionBindingKey\": \"no_of_hdbs\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 111}",
+          "questionOptionMaps": []
+        }
+      ]
+    },
+    {
+      "sectionName": "Payment & Invoice",
+      "questions": [
+        {
+          "label": "Use existing details as per pro-forma invoice",
+          "type": "radio",
+          "config": "{\"isRequired\": true}",
+          "questionOptionMaps": [
+            {
+              "id": 34,
+              "label": "no"
+            },
+            {
+              "id": 31,
+              "label": "yes"
+            }
+          ]
+        },
+        {
+          "label": "Name for invoice",
+          "type": "text",
+          "config": "{\"prefill\": {\"prefillIf\": [{\"value\": \"yes\", \"questionId\": 19, \"questionBindingKey\": \"existingProformaInvoice\"}], \"prefillFrom\": 15, \"prefillType\": \"fieldDependent\", \"prefillFromBindingKey\": \"pro_forma_invoice_name\"}, \"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 3, \"maxCharacters\": 99, \"conditionalFields\": []}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Email address for invoice",
+          "type": "email",
+          "config": "{\"prefill\": {\"prefillType\": \"fieldDependent\"}, \"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"maxCharacters\": 100, \"conditionalFields\": [], \"validationPattern\": \"^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Registered under Indian GST",
+          "type": "radio",
+          "config": "{\"prefill\": {\"prefillIf\": [{\"value\": \"yes\", \"questionId\": 19, \"questionBindingKey\": \"existingProformaInvoice\"}], \"prefillFrom\": 91, \"prefillType\": \"fieldDependent\", \"prefillFromBindingKey\": \"proFormaIsGstRegistered\"}, \"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"showDialog\": {\"type\": \"popup\", \"isShow\": \"no\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"If you do not provide your GSTIN, this transaction will be filed under \u2018unregistered\u2019 category in our GST return.\"}, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 34,
+              "label": "no"
+            },
+            {
+              "id": 31,
+              "label": "yes"
+            }
+          ]
+        },
+        {
+          "label": "Address for invoice",
+          "type": "textarea",
+          "config": "{\"prefill\": {\"prefillIf\": [{\"value\": \"yes\", \"questionId\": 19, \"questionBindingKey\": \"existingProformaInvoice\"}], \"prefillFrom\": 16, \"prefillFromBindingKey\": \"proFormaBillingAddress\"}, \"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 10, \"maxCharacters\": 99, \"patternErrorMsg\": \"Please use only letters, numbers, commas (,), hyphens (-), forward slashes (/), and spaces in the address field\", \"conditionalFields\": [], \"validationPattern\": \"^(?:[A-Za-z0-9 .,-/()#]+(?:\\\\r?\\\\n|$))+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "PIN code",
+          "type": "text",
+          "config": "{\"prefill\": {\"prefillIf\": [{\"value\": \"yes\", \"questionId\": 19, \"questionBindingKey\": \"existingProformaInvoice\"}], \"prefillFrom\": 93, \"prefillType\": \"fieldDependent\", \"prefillFromBindingKey\": \"proFormaZip\"}, \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 22, \"questionBindingKey\": \"isGstRegistered\"}], \"isRequired\": true, \"minCharacter\": 6, \"maxCharacters\": 6}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "GST No. for invoice",
+          "type": "text",
+          "config": "{\"prefill\": {\"prefillIf\": [{\"value\": \"yes\", \"questionId\": 19, \"questionBindingKey\": \"existingProformaInvoice\"}], \"prefillFrom\": 92, \"prefillType\": \"fieldDependent\", \"prefillFromBindingKey\": \"proFormaGstNumber\"}, \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 22, \"questionBindingKey\": \"isGstRegistered\"}], \"isRequired\": true, \"validationPattern\": \"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "TDS",
+          "type": "number",
+          "config": {
+            "dependsOn": []
+          },
+          "questionOptionMaps": []
+        },
+        {
+          "label": "TAN number",
+          "type": "text",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"value\": \"notNull\", \"questionId\": 26, \"questionBindingKey\": \"tdsAmount\"}], \"isRequired\": true, \"minCharacter\": 10, \"maxCharacters\": 10, \"conditionalFields\": [], \"validationPattern\": \"[A-Za-z]{4}[0-9]{5}[A-Za-z]{1}$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Payment method",
+          "type": "radio",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"showDialog\": {\"type\": \"card\", \"isShow\": \"Online (Through Razorpay)\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"You will be redirected to Razorpay payment gateway upon clicking \u2018submit\u2019\", \"dialogueContentType\": \"static\"}, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"showDialogMessage\": [{\"type\": \"card\", \"isShow\": \"Online (Through Razorpay)\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": null}], \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 123,
+              "label": "Direct bank transfer (NEFT/RTGS)"
+            },
+            {
+              "id": 122,
+              "label": "Online (Through Razorpay)"
+            },
+            {
+              "id": 78,
+              "label": "Card swipe"
+            },
+            {
+              "id": 35,
+              "label": "online"
+            },
+            {
+              "id": 36,
+              "label": "offline"
+            },
+            {
+              "id": 80,
+              "label": "Online (Through Razorpay)"
+            },
+            {
+              "id": 79,
+              "label": "Cash"
+            },
+            {
+              "id": 77,
+              "label": "Direct bank transfer (NEFT/RTGS)"
+            },
+            {
+              "id": 76,
+              "label": "Cheque"
+            },
+            {
+              "id": 125,
+              "label": "Cash"
+            },
+            {
+              "id": 124,
+              "label": "Cheque"
+            }
+          ]
+        },
+        {
+          "label": "Amount",
+          "type": "text",
+          "config": "{\"minValue\": 1, \"dependsOn\": [{\"value\": \"Cheque\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Direct bank transfer (NEFT/RTGS)\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Card swipe\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Cash\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isDisable\": true, \"isRequired\": true, \"minCharacter\": 1, \"isDefaultValue\": true, \"conditionalFields\": [], \"validationPattern\": \"^[0-9]+(\\\\.[0-9]{1,2})?$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Cheque no.",
+          "type": "number",
+          "config": "{\"minValue\": 1, \"dependsOn\": [{\"value\": \"Cheque\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true, \"allowedDigits\": 6}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Bank name",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"BANK_NAME\", \"dependsOn\": [{\"value\": \"Cheque\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Direct bank transfer (NEFT/RTGS)\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true}",
+          "questionOptionMaps": [
+            {
+              "id": 23,
+              "label": "Tamilnad Mercantile Bank"
+            },
+            {
+              "id": 12,
+              "label": "HDFC Bank"
+            },
+            {
+              "id": 13,
+              "label": "ICICI Bank"
+            },
+            {
+              "id": 14,
+              "label": "IDBI Bank"
+            },
+            {
+              "id": 15,
+              "label": "IDFC First Bank"
+            },
+            {
+              "id": 16,
+              "label": "IndusInd Bank"
+            },
+            {
+              "id": 17,
+              "label": "Karnataka Bank"
+            },
+            {
+              "id": 18,
+              "label": "Karur Vysya Bank"
+            },
+            {
+              "id": 19,
+              "label": "Kotak Mahindra Bank"
+            },
+            {
+              "id": 20,
+              "label": "Nainital Bank"
+            },
+            {
+              "id": 21,
+              "label": "RBL Bank"
+            },
+            {
+              "id": 22,
+              "label": "South Indian Bank"
+            },
+            {
+              "id": 11,
+              "label": "Federal Bank"
+            },
+            {
+              "id": 24,
+              "label": "Yes Bank"
+            },
+            {
+              "id": 25,
+              "label": "Jammu & Kashmir Bank Ltd"
+            },
+            {
+              "id": 75,
+              "label": "Other"
+            },
+            {
+              "id": 81,
+              "label": "Bank of Baroda"
+            },
+            {
+              "id": 82,
+              "label": "Bank of India"
+            },
+            {
+              "id": 83,
+              "label": "Bank of Maharashtra"
+            },
+            {
+              "id": 84,
+              "label": "Canara Bank"
+            },
+            {
+              "id": 85,
+              "label": "Central Bank of India"
+            },
+            {
+              "id": 86,
+              "label": "Indian Bank"
+            },
+            {
+              "id": 87,
+              "label": "Indian Overseas Bank"
+            },
+            {
+              "id": 88,
+              "label": "Punjab and Sind Bank"
+            },
+            {
+              "id": 10,
+              "label": "Dhanlaxmi Bank"
+            },
+            {
+              "id": 9,
+              "label": "DCB Bank"
+            },
+            {
+              "id": 8,
+              "label": "City Union Bank"
+            },
+            {
+              "id": 7,
+              "label": "CSB Bank"
+            },
+            {
+              "id": 6,
+              "label": "Bandhan Bank"
+            },
+            {
+              "id": 5,
+              "label": "Axis Bank"
+            },
+            {
+              "id": 4,
+              "label": "Union Bank of India"
+            },
+            {
+              "id": 3,
+              "label": "UCO Bank"
+            },
+            {
+              "id": 2,
+              "label": "State Bank of India"
+            },
+            {
+              "id": 1,
+              "label": "Punjab National Bank"
+            }
+          ]
+        },
+        {
+          "label": "Other bank name",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Other\", \"questionId\": 31, \"questionBindingKey\": \"bankName\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Cheque date",
+          "type": "date",
+          "config": "{\"dependsOn\": [{\"value\": \"Cheque\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true, \"pastValidation\": {\"unit\": \"days\", \"enabled\": true, \"maxValue\": 60, \"minValue\": 0}, \"futureValidation\": {\"unit\": \"days\", \"enabled\": false, \"maxValue\": null, \"minValue\": null}, \"dateTypeValidation\": \"dynamic\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Handover to",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"RM\", \"endPoint\": \"user?filters=%7B%22role%22%3A%20%226%22%7D&limit=1000\", \"dependsOn\": [{\"value\": \"Cheque\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Card swipe\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Cash\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": 11027, \"questionId\": 34, \"questionBindingKey\": \"handOverTo\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Handover date",
+          "type": "date",
+          "config": "{\"dependsOn\": [{\"value\": \"Cheque\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}, {\"value\": \"Cash\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true, \"pastValidation\": {\"unit\": \"year\", \"enabled\": true, \"maxValue\": 1, \"minValue\": 0, \"dateValidationField\": \"registrationStartsAt\"}, \"futureValidation\": {\"unit\": \"days\", \"enabled\": false, \"maxValue\": null, \"minValue\": null}, \"dateTypeValidation\": \"custom\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Bank transfer date",
+          "type": "date",
+          "config": "{\"dependsOn\": [{\"value\": \"Direct bank transfer (NEFT/RTGS)\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true, \"pastValidation\": {\"unit\": \"year\", \"enabled\": true, \"maxValue\": 1, \"minValue\": 0, \"dateValidationField\": \"registrationStartsAt\"}, \"futureValidation\": {\"unit\": \"days\", \"enabled\": false, \"maxValue\": null, \"minValue\": null}, \"dateTypeValidation\": \"custom\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "UTR number",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Direct bank transfer (NEFT/RTGS)\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Swipe date",
+          "type": "date",
+          "config": "{\"dependsOn\": [{\"value\": \"Card swipe\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true, \"pastValidation\": {\"unit\": \"year\", \"enabled\": true, \"maxValue\": 1, \"minValue\": 0, \"dateValidationField\": \"registrationStartsAt\"}, \"futureValidation\": {\"unit\": \"days\", \"enabled\": false, \"maxValue\": null, \"minValue\": null}, \"dateTypeValidation\": \"custom\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "TID reference no.",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Card swipe\", \"questionId\": 28, \"questionBindingKey\": \"paymentMode\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "I have reviewed and confirm that my invoice and payment information is correct.",
+          "type": "checkbox",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionName": "Travel Plan",
+      "questions": [
+        {
+          "label": "ID (Front / Front+Back)",
+          "type": "file",
+          "config": "{\"filetype\": \"image\", \"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"value\": \"no\", \"questionId\": 45, \"questionBindingKey\": \"internationalId\"}], \"fileConfig\": {\"type\": \"image\", \"accepts\": [\"image/jpeg\", \"image/jpg\", \"image/png\", \"image/webp\"]}, \"helperText\": \"In case of separate back side of the ID, please upload in the ID (only Back) input.\", \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": \"\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "ID (only Back)",
+          "type": "file",
+          "config": {
+            "filetype": "image",
+            "dependsOn": [
+              {
+                "value": "no",
+                "questionId": 45,
+                "questionBindingKey": "internationalId"
+              }
+            ],
+            "fileConfig": {
+              "type": "image",
+              "accepts": [
+                "image/jpeg",
+                "image/jpg",
+                "image/png",
+                "image/webp"
+              ]
+            }
+          },
+          "questionOptionMaps": []
+        },
+        {
+          "label": "ID type",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"prefill\": {\"prefillIf\": [{\"value\": \"yes\", \"operator\": \"equals\", \"questionId\": 45, \"questionBindingKey\": \"internationalId\"}], \"prefillType\": \"static\", \"prefillValue\": \"Passport\"}, \"category\": \"ID_TYPE\", \"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 45, \"questionBindingKey\": \"internationalId\"}, {\"value\": \"no\", \"questionId\": 45, \"questionBindingKey\": \"internationalId\"}], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": [], \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 37,
+              "label": "Passport"
+            },
+            {
+              "id": 38,
+              "label": "Aadhar"
+            },
+            {
+              "id": 40,
+              "label": "Voter id"
+            },
+            {
+              "id": 41,
+              "label": "Pan card"
+            },
+            {
+              "id": 39,
+              "label": "Driving license"
+            }
+          ]
+        },
+        {
+          "label": "Upload International ID card",
+          "type": "radio",
+          "config": "{\"isRequired\": false}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "Upload passport copy",
+          "type": "file",
+          "config": "{\"filetype\": \"image\", \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 45, \"questionBindingKey\": \"internationalId\"}], \"fileConfig\": {\"type\": \"image\", \"accepts\": [\"image/jpeg\", \"image/jpg\", \"image/png\", \"image/webp\"]}, \"helperText\": \"Only for international travel, upload both front and back side of the Passport Copy.\", \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Upload VISA copy",
+          "type": "file",
+          "config": "{\"filetype\": \"image\", \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 45, \"questionBindingKey\": \"internationalId\"}], \"fileConfig\": {\"type\": \"image\", \"accepts\": [\"image/jpeg\", \"image/jpg\", \"image/png\", \"image/webp\"]}, \"helperText\": \"Only for international travel.\", \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Travel plans - Onward",
+          "type": "radio",
+          "config": "{\"isRequired\": false, \"showDialog\": {\"type\": \"card\", \"isShow\": \"City pick up\", \"imageName\": \"null\", \"contentType\": \"text\", \"dialogueContent\": \"City Pick-up Time: Buses will depart at 5:00 p.m. from Ratnadeep, East Marredpally, Secunderabad, on Wednesday, 18 September 2024.\", \"dialogueContentType\": \"dynamic\"}, \"showDialogMessage\": [{\"type\": \"card\", \"isShow\": \"city pick up\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"City Pick-up Time: Buses will depart at 5:00 p.m. from Ratnadeep, East Marredpally, Secunderabad, on Wednesday, 18 September 2024.\", \"dialogueContentType\": \"dynamic\"}, {\"type\": \"card\", \"isShow\": \"own transport\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"Check-in Time: From 4:00 p.m. to 9:00 p.m. on Wednesday, 18 September 2024, at Leonia.\", \"dialogueContentType\": \"dynamic\"}, {\"type\": \"card\", \"isShow\": \"flight\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"Airport Pick-up Time: Vehicles will depart from RGIA at 3:30 p.m. on Wednesday, 18 September 2024.\", \"dialogueContentType\": \"dynamic\"}]}",
+          "questionOptionMaps": [
+            {
+              "id": 108,
+              "label": "City pick up"
+            },
+            {
+              "id": 93,
+              "label": "Own transport"
+            },
+            {
+              "id": 91,
+              "label": "Flight"
+            }
+          ]
+        },
+        {
+          "label": "Upload your onward journey ticket",
+          "type": "file",
+          "config": {
+            "dependsOn": [
+              {
+                "value": "Flight",
+                "questionId": 49,
+                "questionBindingKey": "travelPlanOnward"
+              }
+            ],
+            "fileConfig": {
+              "type": "image",
+              "accepts": [
+                "image/jpeg",
+                "image/jpg",
+                "image/png",
+                "image/webp",
+                "application/pdf"
+              ]
+            }
+          },
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Airline name",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"AIRLINE\", \"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 49, \"questionBindingKey\": \"travelPlanOnward\"}], \"isRequired\": true, \"minCharacter\": 2, \"maxCharacters\": 50, \"conditionalFields\": []}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Onward flight number",
+          "type": "text",
+          "config": "{\"prefill\": {\"prefillFrom\": 51, \"prefillType\": \"fieldDependent\", \"addToPrefill\": \"-\", \"prefillFromBindingKey\": \"airlineNameOnward\"}, \"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 49, \"questionBindingKey\": \"travelPlanOnward\"}], \"isRequired\": true, \"minCharacter\": 5, \"maxCharacters\": 10, \"conditionalFields\": [], \"validationPattern\": \"^[A-Z0-9\\\\-]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Coming from",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"CITY_NAME\", \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 49, \"questionBindingKey\": \"travelPlanOnward\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Arrival date & time",
+          "type": "dateandtime",
+          "config": "{\"prefill\": {\"prefillType\": \"programDependent\", \"prefillDateFrom\": \"startsAt\"}, \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 49, \"questionBindingKey\": \"travelPlanOnward\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Onward additional information",
+          "type": "textarea",
+          "config": {},
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Travel plans - Return",
+          "type": "radio",
+          "config": "{\"isRequired\": false, \"showDialog\": {\"type\": \"card\", \"isShow\": \"City drop\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"City Drop Time: Buses will depart at 5:00 p.m. from Ratnadeep, East Marredpally, Secunderabad, on Wednesday, 18 September 2024.\", \"dialogueContentType\": \"dynamic\"}, \"showDialogMessage\": [{\"type\": \"card\", \"isShow\": \"city drop\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"City Drop Time: Buses will depart as per the usual schedule.\", \"dialogContentType\": \"dynamic\"}, {\"type\": \"card\", \"isShow\": \"own transport\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"Check-out Time: Latest by 2:00 p.m. on Saturday, 21 September 2024.\", \"dialogueContentType\": \"dynamic\"}, {\"type\": \"card\", \"isShow\": \"flight\", \"imageName\": null, \"contentType\": \"text\", \"dialogueContent\": \"Airport Drop-off Time: Vehicles will depart for the airport at 9:30 a.m. on Saturday, 21 September 2024.\", \"dialogueContentType\": \"dynamic\"}]}",
+          "questionOptionMaps": [
+            {
+              "id": 93,
+              "label": "Own transport"
+            },
+            {
+              "id": 94,
+              "label": "City drop"
+            },
+            {
+              "id": 91,
+              "label": "Flight"
+            }
+          ]
+        },
+        {
+          "label": "Upload your return journey ticket",
+          "type": "file",
+          "config": {
+            "dependsOn": [
+              {
+                "value": "Flight",
+                "questionId": 56,
+                "questionBindingKey": "travelPlanReturn"
+              }
+            ],
+            "fileConfig": {
+              "type": "image",
+              "accepts": [
+                "image/jpeg",
+                "image/jpg",
+                "image/png",
+                "image/webp",
+                "application/pdf"
+              ]
+            }
+          },
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Airline name",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"AIRLINE\", \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 56, \"questionBindingKey\": \"travelPlanReturn\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Return flight number",
+          "type": "text",
+          "config": "{\"prefill\": {\"prefillFrom\": 58, \"prefillType\": \"fieldDependent\", \"addToPrefill\": \"-\", \"prefillFromBindingKey\": \"airlineNameReturn\"}, \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 56, \"questionBindingKey\": \"travelPlanReturn\"}], \"isRequired\": true, \"minCharacter\": 5, \"maxCharacters\": 10, \"validationPattern\": \"^[A-Z0-9\\\\-]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Going to",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"CITY_NAME\", \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 56, \"questionBindingKey\": \"travelPlanReturn\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Departure date & time",
+          "type": "dateandtime",
+          "config": "{\"prefill\": {\"prefillType\": \"programDependent\", \"prefillDateFrom\": \"endsAt\"}, \"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 56, \"questionBindingKey\": \"travelPlanReturn\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Return additional information",
+          "type": "textarea",
+          "config": {},
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Alternate phone number",
+          "type": "tel",
+          "config": "{\"isRequired\": false}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other airline name",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"OTHER\", \"questionId\": 51, \"questionBindingKey\": \"airlineNameOnward\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 100}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other airline name",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"OTHER\", \"questionId\": 58, \"questionBindingKey\": \"airlineNameReturn\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 100}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Other\", \"questionId\": 60, \"questionBindingKey\": \"goingTo\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 100}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Other\", \"questionId\": 53, \"questionBindingKey\": \"comingFrom\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 100}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Domestic / International",
+          "type": "radio",
+          "config": "{\"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 49, \"questionBindingKey\": \"travelPlanOnward\"}], \"isRequired\": true}",
+          "questionOptionMaps": [
+            {
+              "id": 160,
+              "label": "Domestic"
+            },
+            {
+              "id": 161,
+              "label": "International"
+            }
+          ]
+        },
+        {
+          "label": "Domestic / International",
+          "type": "radio",
+          "config": "{\"dependsOn\": [{\"value\": \"Flight\", \"questionId\": 56, \"questionBindingKey\": \"travelPlanReturn\"}], \"isRequired\": true}",
+          "questionOptionMaps": [
+            {
+              "id": 161,
+              "label": "International"
+            },
+            {
+              "id": 160,
+              "label": "Domestic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionName": "Goodies and Ratria Pillars",
+      "questions": [
+        {
+          "label": "Note book",
+          "type": "radio",
+          "config": "{\"isRequired\": true, \"defaultValue\": {\"fallback\": \"yes\", \"conditions\": []}}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "Ratria Pillars",
+          "type": "radio",
+          "config": "{\"isRequired\": true, \"defaultValue\": {\"fallback\": \"no\", \"conditions\": [{\"value\": \"yes\", \"criteria\": {\"no_of_hdbs\": {\"equals\": 0}}, \"priority\": 1}, {\"value\": \"yes\", \"criteria\": {\"no_of_hdbs\": {\"greaterThan\": 0}, \"QK_LAST_HDB\": {\"lessThan\": \"2016-2017\"}}, \"priority\": 2}, {\"value\": \"no\", \"criteria\": {\"no_of_hdbs\": {\"greaterThan\": 0}, \"QK_LAST_HDB\": {\"greaterThanOrEqual\": \"2016-2017\"}}, \"priority\": 3}]}}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "Flask",
+          "type": "radio",
+          "config": "{\"isRequired\": true, \"defaultValue\": {\"fallback\": \"yes\", \"conditions\": [{\"value\": \"no\", \"criteria\": {\"no_of_hdbs\": {\"greaterThan\": 0}, \"QK_LAST_HDB\": {\"greaterThanOrEqual\": \"2019-2020\"}}, \"priority\": 1}]}}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "T-shirt size",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"TSHIRT_SIZE\", \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 88, \"questionBindingKey\": \"goodiesTshirtApplicable\"}], \"isRequired\": true}",
+          "questionOptionMaps": [
+            {
+              "id": 118,
+              "label": "XL"
+            },
+            {
+              "id": 117,
+              "label": "L"
+            },
+            {
+              "id": 120,
+              "label": "XXXL"
+            },
+            {
+              "id": 114,
+              "label": "XS"
+            },
+            {
+              "id": 116,
+              "label": "M"
+            },
+            {
+              "id": 121,
+              "label": "XXXXL"
+            },
+            {
+              "id": 119,
+              "label": "XXL"
+            },
+            {
+              "id": 115,
+              "label": "S"
+            }
+          ]
+        },
+        {
+          "label": "Jacket size",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"TSHIRT_SIZE\", \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 89, \"questionBindingKey\": \"goodiesJacketApplicable\"}], \"isRequired\": true}",
+          "questionOptionMaps": [
+            {
+              "id": 121,
+              "label": "XXXXL"
+            },
+            {
+              "id": 120,
+              "label": "XXXL"
+            },
+            {
+              "id": 119,
+              "label": "XXL"
+            },
+            {
+              "id": 118,
+              "label": "XL"
+            },
+            {
+              "id": 115,
+              "label": "S"
+            },
+            {
+              "id": 117,
+              "label": "L"
+            },
+            {
+              "id": 116,
+              "label": "M"
+            },
+            {
+              "id": 114,
+              "label": "XS"
+            }
+          ]
+        },
+        {
+          "label": "T-shirt",
+          "type": "radio",
+          "config": "{\"isRequired\": true, \"defaultValue\": {\"fallback\": \"yes\", \"conditions\": [{\"value\": \"no\", \"criteria\": {\"no_of_hdbs\": {\"greaterThan\": 0}, \"QK_LAST_HDB\": {\"greaterThanOrEqual\": \"2019-2020\"}}, \"priority\": 1}]}}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "Jacket",
+          "type": "radio",
+          "config": "{\"isRequired\": true, \"defaultValue\": {\"fallback\": \"yes\", \"conditions\": [{\"value\": \"no\", \"criteria\": {\"no_of_hdbs\": {\"greaterThan\": 0}, \"QK_LAST_HDB\": {\"greaterThanOrEqual\": \"2019-2020\"}}, \"priority\": 1}]}}",
+          "questionOptionMaps": [
+            {
+              "id": 31,
+              "label": "yes"
+            },
+            {
+              "id": 34,
+              "label": "no"
+            }
+          ]
+        },
+        {
+          "label": "Where do you want to give the Ratria Pillars?",
+          "type": "apicall",
+          "config": "{\"type\": \"select\", \"apiUrl\": \"lookup-data/all\", \"category\": \"RATRIA_PILLAR_LOCATION\", \"dependsOn\": [{\"value\": \"yes\", \"questionId\": 81, \"questionBindingKey\": \"goodiesRatriaPillarLeonia\"}], \"isRequired\": true}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Other location",
+          "type": "text",
+          "config": "{\"dependsOn\": [{\"value\": \"Other\", \"questionId\": 112, \"questionBindingKey\": \"ratriaPillarLocation\"}], \"isRequired\": true, \"minCharacter\": 1, \"maxCharacters\": 100}",
+          "questionOptionMaps": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "event": "Entrainment",
+  "metadata": [
+    {
+      "field": "name",
+      "type": "string",
+      "description": null,
+      "event_specific_value": "M",
+      "asked": false
+    },
+    {
+      "field": "description",
+      "type": "string",
+      "description": null,
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "registrationStartsAt",
+      "type": "string (ISO datetime)",
+      "description": null,
+      "event_specific_value": "M",
+      "asked": false
+    },
+    {
+      "field": "registrationEndsAt",
+      "type": null,
+      "description": null,
+      "event_specific_value": "Optional"
+    }
+  ],
+   "sections": [
+    {
+      "sectionName": "Basic Details",
+      "questions": [
+        {
+          "label": "Full name",
+          "type": "text",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": 2, \"maxCharacters\": 30, \"conditionalFields\": [], \"validationPattern\": \"^[a-zA-Z\\\\s\\\\.]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Gender",
+          "type": "radio",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"conditionalFields\": null, \"validationPattern\": null}",
+          "questionOptionMaps": [
+            {
+              "id": 27,
+              "label": "Female"
+            },
+            {
+              "id": 26,
+              "label": "Male"
+            }
+          ]
+        },
+        {
+          "label": "Mobile number",
+          "type": "tel",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [{\"type\": \"disable\", \"value\": \"Family member's number\", \"questionId\": 94, \"questionBindingKey\": \"phoneNumberType\"}], \"isRequired\": true, \"minCharacter\": 10, \"maxCharacters\": 15, \"conditionalFields\": [], \"validationPattern\": \"^[0-9+\\\\-\\\\s\\\\(\\\\)]+$\"}",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Email address",
+          "type": "email",
+          "config": " ",
+          "questionOptionMaps": []
+        },
+        {
+          "label": "Date of birth",
+          "type": "date",
+          "config": "{\"maxValue\": null, \"minValue\": null, \"dependsOn\": [], \"isRequired\": true, \"minCharacter\": null, \"maxCharacters\": null, \"pastValidation\": {\"unit\": \"year\", \"enabled\": true, \"maxValue\": 150, \"minValue\": 0}, \"futureValidation\": {\"unit\": \"days\", \"enabled\": false, \"maxValue\": null, \"minValue\": null}, \"conditionalFields\": [], \"validationPattern\": null, \"dateTypeValidation\": \"dynamic\"}",
+          "questionOptionMaps": []
+        }
+      ]
+    }
+  ]
+}
