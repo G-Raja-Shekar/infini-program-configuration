@@ -1,0 +1,279 @@
+{
+  "test_cases": [
+        {
+         "id": "test_001", 
+          "user": "I want to configure an entrainment program",
+          "tool_calls": ["read_tool", "write_tool"],
+          "Expected_read_tool_params": {},
+          "Expected_write_tool_params": 
+           { "operation": "load_event", "event_name": "entrainment" }
+        },
+        {
+            "id": "test_02",
+            "user": "Entrainment 2026",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+            "field": "name",
+            "operation": "update_metadata",
+            "value": "Entrainment 2026"
+            }
+
+            },
+            {
+            "id": "test_03",
+            "user": "2026-05-20T00:00:00.000Z",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+              {
+                "operation": "update_metadata",
+                "value": "2026-05-20T00:00:00.000Z",
+                "field": "registrationStartsAt"
+              }
+            },
+            {
+            "id": "test_04",
+            "user": "1st jan 2026",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+              {
+                "value": "2026-01-01T00:00:00.000Z",
+                "field": "startsAt",
+                "operation": "update_metadata"
+              }
+            },
+            {
+            "id": "test_05",  
+            "user": "50000 Rupees",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params": {
+              
+                "field": "sessionFee",
+                "operation": "update_metadata",
+                "value": "50000 Rupees"
+              }            
+            },
+            {
+            "id": "test_06",
+            "user": 	"2nd Jan 2026,",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            
+              {
+                "value": "2026-01-02T00:00:00.000Z",
+                "operation": "update_metadata",
+                "field": "launchDate"
+
+            }
+            },
+            {
+            "id": "test_07",
+            "user": "Make Mobile number as Optional",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+                "changes": {
+                  "config": {
+                    "isRequired": false
+                  },
+                  "validations": {
+                    "required": false
+                  }
+                },
+                "response": "Mobile number field updated to be optional.",
+                "operation": "update_field",
+                "bindingKey": "mobilenumber"
+              }
+            },
+            {
+            "id": "test_08",
+            "user": "Make Full name as first field",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+                "operation": "update_field",
+                "bindingKey": "fullname",
+                "changes": {
+                  "displayOrder": 1
+                },
+                "response": "Updated Full name to be the first field."
+              }
+            },
+            {
+            "id": "test_09",
+            "user": "Add a last name field",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+                "field_spec": {
+                  "config": {
+                    "isRequired": true,
+                    "maxCharacters": 30,
+                    "minCharacter": 2,
+                    "validationPattern": "^[a-zA-Z\\s\\.]+$"
+                  },
+                  "fieldType": "text",
+                  "label": "Last name",
+                  "bindingKey": "lastname"
+                },
+                "operation": "add_field",
+                "response": "Added Last name field successfully."
+              }
+            },
+            {
+            "id": "test_10",
+            "user": "Remove Last name field",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+              "bindingKey": "lastname",
+              "response": "Removed Last name field successfully.",
+              "operation": "remove_field"
+            }
+            },
+            {
+            "id": "test_11",
+            "user": "Swipe date must be within the last 2 years",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+                "bindingKey": "swipedate",
+                "response": "Swipe date validation updated to be within the last 2 years.",
+                "changes": {
+                  "config": {
+                    "pastValidation": {
+                      "minValue": 0,
+                      "enabled": true,
+                      "unit": "year",
+                      "maxValue": 2,
+                      "dateValidationField": "registrationStartsAt"
+                    }
+                  }
+                },
+                "operation": "update_field"
+              }
+            },
+            {
+            "id": "test_12",
+            "user": "Change the max characters of Full Name to 50",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+              "operation": "update_field",
+              "response": "Changed the maximum characters for Full Name to 50.",
+              "bindingKey": "fullname",
+              "changes": {
+                "config": {
+                  "maxCharacters": 50
+                }
+              }
+            }
+            },
+            {
+            "id": "test_13",
+            "user": "Update the mobile number validation to allow only Indian numbers.",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+              "field": "registrationEndsAt",
+              "response": "Set registration end date to be 10 days after the start date.",
+              "operation": "update_metadata",
+              "value": {
+                "type": "relativeDate",
+                "baseDateField": "registrationStartsAt",
+                "offset": {
+                  "amount": 10,
+                  "unit": "day"
+                }
+              }
+            }
+            },
+            {
+            "id": "test_14",
+            "user": "Update the mobile number validation to allow only Indian numbers..",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+                "operation": "update_field",
+                "changes": {
+                  "config": {
+                    "validationPattern": "^(?:\\+91|0)?[789]\\d{9}$"
+                  }
+                },
+                "response": "Updated mobile number validation to allow only Indian numbers.",
+                "bindingKey": "mobilenumber"
+              }
+            },
+            {
+            "id": "test_15",
+            "user": "Set registration end date to be 10 days after the start date.",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params":
+            {
+              "field": "registrationEndsAt",
+              "response": "Updated registration end date.",
+              "operation": "update_metadata",
+              "value": "2026-05-30T00:00:00.000Z"
+            }
+            },
+            {
+            "id": "test_16",
+            "user": "When was your last HDB/MSD? should be shown only when the number of hdb/msd are greater than zero",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params": 
+             {
+                "operation": "update_field",
+                "bindingKey": "whenwasyourlasthdb/msd?",
+                "changes": {
+                  "config": {
+                    "dependsOn": [
+                      {
+                        "questionId": 12,
+                        "value": 0,
+                        "questionBindingKey": "howmanyhdb/msdhaveyoudone?",
+                        "operator": "greaterThan"
+                      }
+                    ]
+                  }
+              },
+            "response": "Updated display condition for 'When was your last HDB/MSD?' field."
+            }
+          },
+          {
+            "id": "test_17",
+            "user": "remove the conditional field rendering for field, When was your last HDB/MSD?",
+            "tool_calls": ["read_tool", "write_tool"],
+            "Expected_read_tool_params": {},
+            "Expected_write_tool_params": 
+            {
+              "response": "Removed conditional rendering for 'When was your last HDB/MSD?' field.",
+              "bindingKey": "whenwasyourlasthdb/msd?",
+              "operation": "update_field",
+              "changes": {
+                "config": {
+                  "dependsOn": []
+                }
+              }
+            }
+          }
+
+
+      ]
+}
+    
+

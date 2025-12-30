@@ -1,0 +1,164 @@
+
+                Evaluation Summary: agent_wrapper                 
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃ Case ID  ┃ Metrics                     ┃ Assertions ┃ Duration ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ test_001 │ requests: 2                 │ ✗          │     5.7s │
+│          │ input_tokens: 49,037        │            │          │
+│          │ output_tokens: 103          │            │          │
+│          │ reasoning_tokens: 63        │            │          │
+│          │ text_tokens: 32             │            │          │
+│          │ cache_read_tokens: 9,117    │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_002 │ requests: 3                 │ ✔          │    11.4s │
+│          │ input_tokens: 118,719       │            │          │
+│          │ output_tokens: 961          │            │          │
+│          │ reasoning_tokens: 907       │            │          │
+│          │ text_tokens: 54             │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_003 │ requests: 3                 │ ✔          │     7.2s │
+│          │ input_tokens: 118,858       │            │          │
+│          │ output_tokens: 297          │            │          │
+│          │ reasoning_tokens: 228       │            │          │
+│          │ text_tokens: 65             │            │          │
+│          │ cache_read_tokens: 9,117    │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_004 │ requests: 3                 │ ✔          │     8.6s │
+│          │ input_tokens: 118,851       │            │          │
+│          │ output_tokens: 476          │            │          │
+│          │ reasoning_tokens: 407       │            │          │
+│          │ text_tokens: 69             │            │          │
+│          │ cache_read_tokens: 48,802   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_005 │ requests: 3                 │ ✔          │     7.5s │
+│          │ input_tokens: 118,856       │            │          │
+│          │ output_tokens: 468          │            │          │
+│          │ reasoning_tokens: 419       │            │          │
+│          │ text_tokens: 49             │            │          │
+│          │ cache_read_tokens: 48,802   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_006 │ requests: 3                 │ ✔          │     7.5s │
+│          │ input_tokens: 118,946       │            │          │
+│          │ output_tokens: 415          │            │          │
+│          │ reasoning_tokens: 347       │            │          │
+│          │ text_tokens: 68             │            │          │
+│          │ cache_read_tokens: 48,513   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_007 │ requests: 3                 │ ✔          │     7.2s │
+│          │ input_tokens: 118,950       │            │          │
+│          │ output_tokens: 294          │            │          │
+│          │ reasoning_tokens: 227       │            │          │
+│          │ text_tokens: 67             │            │          │
+│          │ cache_read_tokens: 9,117    │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_008 │ requests: 3                 │ ✔          │    10.8s │
+│          │ input_tokens: 118,927       │            │          │
+│          │ output_tokens: 838          │            │          │
+│          │ reasoning_tokens: 779       │            │          │
+│          │ text_tokens: 59             │            │          │
+│          │ cache_read_tokens: 9,117    │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_009 │ requests: 3                 │ ✔          │    13.6s │
+│          │ input_tokens: 119,140       │            │          │
+│          │ output_tokens: 635          │            │          │
+│          │ reasoning_tokens: 501       │            │          │
+│          │ text_tokens: 134            │            │          │
+│          │ cache_read_tokens: 39,686   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_010 │ requests: 3                 │ ✔          │     8.5s │
+│          │ input_tokens: 119,182       │            │          │
+│          │ output_tokens: 273          │            │          │
+│          │ reasoning_tokens: 227       │            │          │
+│          │ text_tokens: 46             │            │          │
+│          │ cache_read_tokens: 9,158    │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_012 │ requests: 3                 │ ✔          │     7.8s │
+│          │ input_tokens: 118,956       │            │          │
+│          │ output_tokens: 423          │            │          │
+│          │ reasoning_tokens: 350       │            │          │
+│          │ text_tokens: 73             │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_013 │ requests: 3                 │ ✗          │     8.9s │
+│          │ input_tokens: 119,023       │            │          │
+│          │ output_tokens: 584          │            │          │
+│          │ reasoning_tokens: 480       │            │          │
+│          │ text_tokens: 104            │            │          │
+│          │ cache_read_tokens: 39,685   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_014 │ requests: 3                 │ ✔          │     9.8s │
+│          │ input_tokens: 119,030       │            │          │
+│          │ output_tokens: 986          │            │          │
+│          │ reasoning_tokens: 897       │            │          │
+│          │ text_tokens: 89             │            │          │
+│          │ cache_read_tokens: 64,722   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_015 │ requests: 3                 │ ✗          │     8.4s │
+│          │ input_tokens: 119,022       │            │          │
+│          │ output_tokens: 581          │            │          │
+│          │ reasoning_tokens: 510       │            │          │
+│          │ text_tokens: 71             │            │          │
+│          │ cache_read_tokens: 48,802   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_016 │ requests: 5                 │ ✗          │    28.6s │
+│          │ input_tokens: 199,122       │            │          │
+│          │ output_tokens: 4,268        │            │          │
+│          │ reasoning_tokens: 4,073     │            │          │
+│          │ text_tokens: 195            │            │          │
+│          │ cache_read_tokens: 118,657  │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ Averages │ requests: 3.07              │ 73.3% ✔    │    10.1s │
+│          │ text_tokens: 195            │            │          │
+│          │ cache_read_tokens: 118,657  │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ Averages │ requests: 3.07              │ 73.3% ✔    │    10.1s │
+│          │ cache_read_tokens: 118,657  │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ Averages │ requests: 3.07              │ 73.3% ✔    │    10.1s │
+│ Averages │ requests: 3.07              │ 73.3% ✔    │    10.1s │
+│          │ input_tokens: 119,641.3     │            │          │
+│          │ input_tokens: 119,641.3     │            │          │
+│          │ output_tokens: 773.5        │            │          │
+│          │ reasoning_tokens: 694.3     │            │          │
+│          │ text_tokens: 78.3           │            │          │
+│          │ cache_read_tokens: 38,715.0 │            │          │
+└──────────┴─────────────────────────────┴────────────┴──────────┘
+                  Case Failures                   
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Case ID  ┃ Error Message                       ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ test_011 │ IndexError: list index out of range │
+└──────────┴─────────────────────────────────────┘
+
+
+ Evaluation Summary: agent_wrapper
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃ Case ID  ┃ Metrics                     ┃ Assertions ┃ Duration ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ test_001 │ requests: 3                 │ ✔          │     8.8s │
+│          │ input_tokens: 57,996        │            │          │
+│          │ output_tokens: 295          │            │          │
+│          │ reasoning_tokens: 247       │            │          │
+│          │ text_tokens: 16             │            │          │
+│          │ cache_read_tokens: 56,129   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_02  │ requests: 3                 │ ✔          │     9.6s │
+│          │ input_tokens: 116,364       │            │          │
+│          │ output_tokens: 883          │            │          │
+│          │ reasoning_tokens: 754       │            │          │
+│          │ text_tokens: 129            │            │          │
+│          │ cache_read_tokens: 77,147   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ test_03  │ requests: 3                 │ ✔          │     8.7s │
+│          │ input_tokens: 116,387       │            │          │
+│          │ output_tokens: 421          │            │          │
+│          │ reasoning_tokens: 330       │            │          │
+│          │ text_tokens: 91             │            │          │
+│          │ cache_read_tokens: 38,661   │            │          │
+├──────────┼─────────────────────────────┼────────────┼──────────┤
+│ Averages │ requests: 3.00              │ 100.0% ✔   │     9.1s │
+│          │ input_tokens: 96,915.7      │            │          │
+│          │ output_tokens: 533.0        │            │          │
+│          │ reasoning_tokens: 443.7     │            │          │
+│          │ text_tokens: 78.7           │            │          │
+│          │ cache_read_tokens: 57,312.3 │            │          │
+└──────────┴─────────────────────────────┴────────────┴──────────┘

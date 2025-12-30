@@ -1,46 +1,46 @@
 {
   "event": "Entrainment",
-  "metadata": [
+    "metadata": [
     {
       "field": "name",
       "type": "string",
       "example_value": "HDB/MSD 2025-26",
-      "description": null,
-      "event_specific_value": "M"
+      "description": "",
+      "event_specific_value": "Default"
     },
     {
       "field": "description",
       "type": "string",
       "example_value": "A residential spiritual retreat with Mahatria",
-      "description": null,
+      "description": "",
       "event_specific_value": "Default"
     },
     {
       "field": "registrationStartsAt",
       "type": "string (ISO datetime)",
       "example_value": "2025-09-21T06:00:00.000Z",
-      "description": null,
-      "event_specific_value": "M"
+      "description": "",
+      "event_specific_value": "Default"
     },
     {
       "field": "registrationEndsAt",
-      "type": null,
-      "example_value": null,
-      "description": null,
+      "type": "null",
+      "example_value": "null",
+      "description": "",
       "event_specific_value": "Optional"
     },
     {
       "field": "checkinAt",
       "type": "string (ISO datetime)",
       "example_value": "2025-11-17T09:30:00.000Z",
-      "description": null,
+      "description": "",
       "event_specific_value": "Default"
     },
     {
       "field": "checkoutAt",
       "type": "string (ISO datetime)",
       "example_value": "2026-02-06T22:30:00.000Z",
-      "description": null,
+      "description": "",
       "event_specific_value": "Default"
     },
     {
@@ -48,7 +48,7 @@
       "type": "string (ISO datetime)",
       "example_value": "2025-11-17T03:30:00.000Z",
       "description": "Program start date",
-      "event_specific_value": "M"
+      "event_specific_value": "Default"
     },
     {
       "field": "endsAt",
@@ -65,6 +65,13 @@
       "event_specific_value": "Offline"
     },
     {
+      "field": "onlineType",
+      "type": "string",
+      "example_value": "NA",
+      "description": "if online , weather its a webniar or meet",
+      "event_specific_value": "NA"
+    },
+    {
       "field": "maxSessionDurationDays",
       "type": "number",
       "example_value": 8,
@@ -75,84 +82,112 @@
       "field": "hasMultipleSessions",
       "type": "boolean",
       "example_value": true,
-      "description": null,
+      "description": "",
       "event_specific_value": false
     },
     {
       "field": "frequency",
       "type": "string",
       "example_value": "yearly",
-      "description": null,
+      "description": "",
       "event_specific_value": "Yearly"
+    },
+    {
+      "field": "defaultStartTime",
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "NA"
+    },
+    {
+      "field": "defaultEndTime",
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "NA"
+    },
+    {
+      "field": "duration",
+      "type": "null",
+      "example_value": "null",
+      "description": "How long the program runs (this could be applicable if its online)",
+      "event_specific_value": "NA"
     },
     {
       "field": "requiresResidence",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "involvesTravel",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "hasCheckinCheckout",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "requiresPayment",
       "type": "boolean",
       "example_value": true,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "requiresAttendanceAllSessions",
       "type": "boolean",
       "example_value": true,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "allowsMinors",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "allowsProxyRegistration",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "requiresApproval",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": false
+    },
+    {
+      "field": "registrationLevel",
+      "type": "string",
+      "example_value": "session",
+      "description": "",
+      "event_specific_value": ""
     },
     {
       "field": "waitlistApplicable",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "limitedSeats",
       "type": "boolean",
       "example_value": true,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
@@ -166,161 +201,175 @@
       "field": "totalSeats",
       "type": "number",
       "example_value": 1000,
-      "description": null,
+      "description": "",
       "event_specific_value": 1300
     },
     {
       "field": "waitlistTriggerCount",
       "type": "number",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": 1111
     },
     {
       "field": "availableSeats",
       "type": "number",
       "example_value": 1000,
-      "description": null,
+      "description": "",
       "event_specific_value": 1200
     },
     {
       "field": "reservedSeats",
       "type": "number",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": 100
     },
     {
       "field": "filledSeats",
       "type": "number",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": "Auto"
     },
     {
+      "field": "maxCapacity",
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "NA"
+    },
+    {
       "field": "sessionFee",
-      "type": null,
-      "example_value": null,
-      "description": null,
-      "event_specific_value": "M"
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "Default"
     },
     {
       "field": "basePrice",
       "type": "string",
       "example_value": 235000,
-      "description": null,
+      "description": "",
       "event_specific_value": "Auto"
     },
     {
       "field": "gstPercentage",
       "type": "string",
       "example_value": 18,
-      "description": null,
+      "description": "",
       "event_specific_value": 18
     },
     {
       "field": "cgst",
       "type": "string",
       "example_value": 9,
-      "description": null,
+      "description": "",
       "event_specific_value": 9
     },
     {
       "field": "sgst",
       "type": "string",
       "example_value": 9,
-      "description": null,
+      "description": "",
       "event_specific_value": 9
     },
     {
       "field": "igst",
       "type": "string",
       "example_value": 18,
-      "description": null,
+      "description": "",
       "event_specific_value": 18
     },
     {
       "field": "tdsPercent",
       "type": "string",
       "example_value": 10,
-      "description": null,
+      "description": "",
       "event_specific_value": 10
     },
     {
       "field": "tdsApplicability",
       "type": "string",
       "example_value": "base_only",
-      "description": null,
+      "description": "",
       "event_specific_value": "base_only"
     },
     {
       "field": "invoiceSenderName",
       "type": "string",
       "example_value": "HDB/MSD 2025-26",
-      "description": null,
+      "description": "",
       "event_specific_value": "Name"
     },
     {
       "field": "invoiceSenderPan",
       "type": "string",
       "example_value": "AACCI7694H",
-      "description": null,
+      "description": "",
       "event_specific_value": "AACCI7694H"
     },
     {
       "field": "invoiceSenderCin",
       "type": "string",
       "example_value": "U74900TN2011PTC083263",
-      "description": null,
+      "description": "",
       "event_specific_value": "U74900TN2011PTC083263"
     },
     {
       "field": "invoiceSenderAddress",
       "type": "string",
       "example_value": "No.8-5-248/1, Syndicate Bank Colony, Old Bowenpally, Secunderabad - 500011, Telangana, India.",
-      "description": null,
+      "description": "",
       "event_specific_value": "No.8-5-248/1, Syndicate Bank Colony, Old Bowenpally, Secunderabad - 500011, Telangana, India."
+    },
+    {
+      "field": "venueAddressId",
+      "type": "null",
+      "example_value": "null",
+      "description": "Its a venue dropdown field",
+      "event_specific_value": ""
     },
     {
       "field": "gstNumber",
       "type": "string",
       "example_value": "36AACCI7694H1Z5",
-      "description": null,
+      "description": "",
       "event_specific_value": "36AACCI7694H1Z5"
     },
     {
       "field": "currency",
       "type": "string",
       "example_value": "INR",
-      "description": null,
+      "description": "",
       "event_specific_value": "INR"
     },
     {
       "field": "venue",
       "type": "string",
       "example_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078.",
-      "description": null,
+      "description": "",
       "event_specific_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078."
     },
     {
       "field": "helplineNumber",
       "type": "string",
       "example_value": "#ERROR!",
-      "description": null,
+      "description": "",
       "event_specific_value": "91-98416 60000"
     },
     {
       "field": "emailSenderName",
       "type": "string",
       "example_value": "HDB/MSD 2025-26",
-      "description": null,
+      "description": "",
       "event_specific_value": "Name"
     },
     {
       "field": "venueNameInEmails",
       "type": "string",
       "example_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078.",
-      "description": null,
+      "description": "",
       "event_specific_value": "Leonia Holistic Destination, Bommarasipet, Shamirpet Mandal, Medchal-Malkajgiri District, Hyderabad - 500078."
     },
     {
@@ -328,49 +377,70 @@
       "type": "string (ISO datetime)",
       "example_value": "2025-09-21T06:00:00.000Z",
       "description": "When should the program card to be shown in the portal ",
-      "event_specific_value": "M"
+      "event_specific_value": "Default"
     },
     {
       "field": "status",
       "type": "string",
       "example_value": "active",
-      "description": null,
+      "description": "",
       "event_specific_value": "Auto"
     },
     {
       "field": "isActive",
       "type": "boolean",
       "example_value": true,
-      "description": null,
+      "description": "",
       "event_specific_value": "Auto"
     },
     {
       "field": "code",
       "type": "string",
       "example_value": "HDB",
-      "description": null,
+      "description": "",
       "event_specific_value": "ENT"
     },
     {
       "field": "displayOrder",
       "type": "number",
       "example_value": true,
-      "description": null,
+      "description": "",
       "event_specific_value": true
     },
     {
       "field": "bannerImageUrl",
       "type": "string (URL)",
       "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/MSD.png",
-      "description": null,
-      "event_specific_value": "M"
+      "description": "",
+      "event_specific_value": "Default"
     },
     {
       "field": "bannerAnimationUrl",
       "type": "string (URL)",
       "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/banner/hdb-banner-animation.mp4",
-      "description": null,
-      "event_specific_value": "M"
+      "description": "",
+      "event_specific_value": "Default"
+    },
+    {
+      "field": "meetingLink",
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "NA"
+    },
+    {
+      "field": "meetingId",
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "NA"
+    },
+    {
+      "field": "meetingPassword",
+      "type": "null",
+      "example_value": "null",
+      "description": "",
+      "event_specific_value": "NA"
     },
     {
       "field": "meta",
@@ -390,8 +460,29 @@
       "field": "isTravelRequired",
       "type": "boolean",
       "example_value": false,
-      "description": null,
+      "description": "",
       "event_specific_value": true
+    },
+    {
+      "field": "logoUrl",
+      "type": "string (URL)",
+      "example_value": "https://infinitheism-portal-prod-assets.s3.ap-south-1.amazonaws.com/static-images/logo/hdb-logo.svg",
+      "description": "",
+      "event_specific_value": ""
+    },
+    {
+      "field": "checkinEndsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2025-11-17T15:00:00.000Z",
+      "description": "",
+      "event_specific_value": ""
+    },
+    {
+      "field": "checkoutEndsAt",
+      "type": "string (ISO datetime)",
+      "example_value": "2026-02-07T02:30:00.000Z",
+      "description": "",
+      "event_specific_value": ""
     }
   ],
    "sections": [
@@ -428,7 +519,7 @@
         {
           "label": "Email address",
           "type": "email",
-          "config": " ",
+          "config": "{\"isRequired\": true}",
           "questionOptionMaps": []
         },
         {

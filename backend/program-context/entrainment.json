@@ -62,7 +62,7 @@
         {
           "label": "Email address",
           "type": "email",
-          "config": " ",
+          "config": "{}",
           "questionOptionMaps": []
         },
         {
