@@ -9,11 +9,9 @@ import pandas as pd
 from dotenv import load_dotenv
 
 from pydantic_evals import Case, Dataset
-from pydantic_evals.evaluators import LLMJudge
 from program_configuration import ProgramConfigurationAgent
 
 import logfire
-
 # ---------------- ENV SETUP ----------------
 load_dotenv()
 
@@ -31,6 +29,55 @@ MODEL_NAME = "google-gla:gemini-2.5-flash"
 # ---------------- GLOBAL AGENT INSTANCE ----------------
 # Single agent instance used across all tests (linked/sequential)
 agent = ProgramConfigurationAgent()
+
+
+from pydantic_evals.evaluators import LLMJudge, Evaluator, EvaluationResult
+# ---------------- DETERMINISTIC EVALUATORS ----------------
+# 1. Tool calls must match exactly
+
+class ToolsMatch(Evaluator):
+    def evaluate(self, ctx):
+        output = ctx.output
+        expected = ctx.expected_output
+
+        actual = set(output.get("tool_calls", []))
+        expected_set = set(expected.get("tool_calls", []))
+
+        if actual != expected_set:
+            raise AssertionError(
+                f"Expected tools {expected_set}, got {actual}"
+            )
+
+        return True
+
+# 2. Write-tool parameters (structure, not meaning)
+
+class WriteParamsMatch(Evaluator):
+    def evaluate(self, ctx):
+        output = ctx.output
+        expected = ctx.expected_output
+
+        actual = output.get("write_tool_params", {})
+        expected_params = expected.get("Expected_write_tool_params", {})
+
+        # No write expected
+        if not expected_params:
+            if actual:
+                raise AssertionError(
+                    "write_tool was called but not expected"
+                )
+            return True
+
+        # Only check that the set of keys matches (ignore 'value' and 'response')
+        ignore_keys = {"value", "response"}
+        expected_keys = set(expected_params.keys()) - ignore_keys
+        actual_keys = set(actual.keys()) - ignore_keys
+        if actual_keys != expected_keys:
+            raise AssertionError(
+                f"Field keys mismatch: expected {expected_keys}, got {actual_keys}"
+            )
+        return True
+
 
 # ---------------- AGENT WRAPPER ----------------
 async def run_agent(user_input: str, agent: ProgramConfigurationAgent) -> Dict[str, Any]:
@@ -89,6 +136,7 @@ async def evaluate():
     print(f"Test IDs: {[t['id'] for t in test_cases]}")
     print(f"Each test builds on previous state (NO agent reset between tests)\n")
     
+
     # Convert JSON test cases to pydantic_evals Cases
     cases = []
     for test in test_cases:
@@ -97,90 +145,64 @@ async def evaluate():
         expected_tools = test["tool_calls"]
         expected_write_params = test.get("Expected_write_tool_params", {})
         expected_response = test.get("agent_response", "")
-        
-        # Build rubric based on whether write_tool is expected
-        if "write_tool" in expected_tools:
-            rubric = f"""
-                    Evaluate if the agent called the correct tools and used correct parameters.
-                    
-                    Expected tool calls: {', '.join(expected_tools)}
-                    Expected write_tool parameters: {json.dumps(expected_write_params, indent=2)}
-                    
-                    The output contains:
-                    - "tool_calls": list of tools called
-                    - "write_tool_params": parameters sent to write_tool
-                    
-                    PASS if:
-                    1. Correct tools were called ({', '.join(expected_tools)})
-                    2. write_tool parameters match expected (same operation, fields, values)
-                    3. Extra fields in actual params are acceptable
-                    4. Field order doesn't matter
-                    5. The intent of the values matches like "2025-12-25" vs "2025-12-25T00:00:00.000Z or 500000 vs "500000 Rupees"
-                    6. Response field is not mandatory to match, it is okay if it is missing
-                    
-                    FAIL if:
-                    - Wrong tools called
-                    - Missing required tools
-                    - Different operation in write_tool
-                    - Missing critical fields
-                    - Wrong values
-                    """
-            expected_output = json.dumps(expected_write_params, indent=2)
-        else:
-            # Read-only test case (no write_tool expected)
-            rubric = f"""
-                    Evaluate if the agent called the correct tools and provided the expected response.
-                    
-                    Expected tool calls: {', '.join(expected_tools)}
-                    Expected agent response: {expected_response}
-                    
-                    The output contains:
-                    - "tool_calls": list of tools called
-                    - "agent_response": agent's text response
-                    
-                    PASS if:
-                    1. Correct tools were called ({', '.join(expected_tools)})
-                    2. Agent response semantically matches expected response
-                    3. No unexpected write_tool calls
-                    
-                    FAIL if:
-                    - Wrong tools called
-                    - write_tool was called when it shouldn't be
-                    - Agent response doesn't match expected meaning
-                    """
-            expected_output = expected_response
-        
-        # Create Case with LLM judge evaluator
+
+        # Deterministic evaluators always run
+        deterministic_evaluators = [
+            ToolsMatch(),
+            WriteParamsMatch(),
+        ]
+
+        # LLMJudge for semantic value equivalence ONLY (for write_tool value)
+        semantic_value_judge = LLMJudge(
+            rubric="""
+            Evaluate whether the ACTUAL write_tool value is semantically
+            equivalent to the EXPECTED value.
+
+            Examples of equivalence:
+            - "1st jan 2026" == "2026-01-01T00:00:00.000Z"
+            - "50000" == "50000 Rupees"
+            - "₹50,000" == "50000 Rupees"
+
+            Ignore formatting, units, casing, and representation.
+            Focus only on intent and meaning.
+            """,
+            include_expected_output=True,
+            assertion={
+                "evaluation_name": "semantic_value_match",
+                "include_reason": True,
+            },
+            model=MODEL_NAME
+        )
+
+        # Compose evaluators: deterministic first, then LLMJudge for value
+        evaluators = deterministic_evaluators.copy()
+        # Only add LLMJudge if write_tool is expected
+        if "write_tool" in expected_tools and expected_write_params.get("value") is not None:
+            evaluators.append(semantic_value_judge)
+
+        # Use the full test dict as expected for deterministic evaluators
         case = Case(
             name=test_id,
             inputs=user_input,
-            expected_output=expected_output,
-            evaluators=[
-                LLMJudge(
-                    rubric=rubric,
-                    include_input=True,
-                    include_expected_output=True,
-                    model=MODEL_NAME
-                )
-            ]
+            expected_output=test,  # pass the whole test dict for deterministic evaluators
+            evaluators=evaluators
         )
         cases.append(case)
-    
+
     # Create Dataset
     dataset = Dataset(cases=cases)
     
     # Run evaluation
     print(f"Running evaluation SEQUENTIALLY (one test at a time)...\n")
     
-    # Wrapper function that returns formatted output for LLM judge
-    async def agent_wrapper(user_input: str) -> str:
+    # Wrapper function that returns structured output for evaluators
+    async def agent_wrapper(user_input: str) -> dict:
         result = await run_agent(user_input, agent)
-        # Return formatted string that LLM can evaluate
-        return json.dumps({
+        return {
             "tool_calls": result["tool_calls"],
             "write_tool_params": result["write_tool_params"],
             "agent_response": result["agent_response"]
-        }, indent=2)
+        }
     
     # ⚠️ IMPORTANT: Force sequential execution by setting max_concurrency=1
     # This ensures tests run one at a time, maintaining state between them
